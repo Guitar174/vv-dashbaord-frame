@@ -148,6 +148,18 @@
     text-transform:uppercase; font-weight:700; color:var(--teal); margin-bottom:6px; display:block;}
   .core-lesson p{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink);}
 
+  .week-summary{background:var(--paper-raised); border:1.5px solid var(--navy); border-radius:12px;
+    padding:22px 24px 24px; margin:30px 0 26px; box-shadow:var(--shadow);}
+  .week-summary .lbl{font-family:ui-monospace,Consolas,monospace; font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:700; color:var(--navy); margin-bottom:10px; display:block;}
+  .week-summary h4{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1rem;
+    color:var(--navy); margin:16px 0 6px;}
+  .week-summary h4:first-of-type{margin-top:0;}
+  .week-summary ul{margin:0 0 4px; padding-left:22px;}
+  .week-summary li{margin:0 0 7px; font-size:14.5px; line-height:1.55;}
+  .week-summary .bigidea{margin:0 0 16px; font-size:15.5px; line-height:1.6; color:var(--ink);
+    padding-bottom:14px; border-bottom:1px dashed var(--line-strong);}
+
   .stepsol{margin-top:14px;}
   .stepsol .stepline{font-weight:700; font-size:15.5px; color:var(--ink); margin:20px 0 8px;}
   .stepsol .stepline:first-child{margin-top:0;}
@@ -708,6 +720,26 @@
     <div class="try"><span class="lbl">Before writing down exact numbers</span>Read the precise heights off your own printed copy of this graph — that's easiest on the original picture rather than a redrawn one, especially right around x=0 as flagged above. What's shown above is the <em>shape</em> of each answer (finite / +&infin; / &minus;&infin; / DNE); slot in your graph's real numbers using the same finger-sliding method.</div>
       <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Zooming out instead of zooming in: for a polynomial, only the single biggest power matters way out at the edges. For a fraction, just compare the top power to the bottom power &mdash; bigger top wins to &plusmn;&infin;, bigger bottom shrinks to 0, a tie settles on the ratio of the leading numbers &mdash; and that settled value is a horizontal asymptote.</p></div>
   </section>
+
+  <div class="week-summary">
+    <span class="lbl">Week 1 Summary &mdash; Formulas &amp; Core Lesson</span>
+    <p class="bigidea">A limit is the number a function is walking toward at some x-value, even if it never actually lands there. This week is entirely about different ways of finding that "walking toward" number: plug straight in when you can, factor-and-cancel when you can't, check left vs. right when there's a corner or a break, and zoom all the way out to &plusmn;&infin; to see the big-picture shape.</p>
+    <h4>Direct substitution</h4>
+    <ul><li>If f is "nice" (no hole, break, or division by zero) at x=a, then simply <b>lim<sub>x&rarr;a</sub> f(x) = f(a)</b> &mdash; just plug in.</li></ul>
+    <h4>Factor-and-cancel (the 0/0 fix)</h4>
+    <ul><li>If plugging in gives 0/0, factor top and bottom, cancel the shared factor causing the hole, then plug in again into what's left.</li></ul>
+    <h4>One-sided limits &amp; DNE</h4>
+    <ul><li>lim<sub>x&rarr;a</sub> f(x) = L exactly when the left-hand limit and the right-hand limit are both equal to L. If they disagree, the two-sided limit <b>does not exist (DNE)</b>.</li></ul>
+    <h4>Infinite limits (vertical asymptotes)</h4>
+    <ul><li>If the bottom of a fraction &rarr; 0 but the top doesn't, the limit shoots to +&infin; or &minus;&infin; depending on the sign of top and bottom near that x-value &mdash; there's a vertical asymptote there.</li></ul>
+    <h4>Limits at infinity (horizontal asymptotes, degree-comparison rule)</h4>
+    <ul>
+      <li>Compare the highest power of x on top vs. bottom of a rational function.</li>
+      <li>Top degree &gt; bottom degree &rarr; limit is &plusmn;&infin; (no horizontal asymptote).</li>
+      <li>Top degree &lt; bottom degree &rarr; limit is 0 (horizontal asymptote at y=0).</li>
+      <li>Top degree = bottom degree &rarr; limit is the ratio of the two leading coefficients.</li>
+    </ul>
+  </div>
   </div><!-- /week1 -->
 
   <!-- =================================================================================================== WEEK 2 -->
@@ -1408,6 +1440,32 @@
     <p>In plain words: right at the moment the balloon's radius is 1.5 feet, if you nudged the radius up by a tiny bit more, the volume would balloon up (pun intended) about 28.3 times as fast as the radius does. This is exactly why blowing up a balloon feels like it takes almost no effort at first, and then suddenly gets much harder — as r grows, dV/dr = 4&pi;r&sup2; grows too, so the same little puff of air adds relatively less to a bigger balloon.</p>
       <div class="core-lesson"><span class="lbl">Core Lesson</span><p>A derivative isn't only a slope &mdash; it's also an instantaneous rate of change, and &Delta;y&asymp;(dy/dx)&middot;&Delta;x lets you estimate what happens when a quantity moves by exactly one unit. That one idea is the seed of every "marginal" concept coming in Week 3.</p></div>
   </section>
+
+  <div class="week-summary">
+    <span class="lbl">Week 2 Summary &mdash; Formulas &amp; Core Lesson</span>
+    <p class="bigidea">Two more limit tricks first, then continuity (can you draw the graph in one pen stroke?), and finally the derivative &mdash; the number that tells you exactly how fast something is changing right at one instant, and the seed of everything the rest of this course builds on.</p>
+    <h4>Limits at infinity, extended</h4>
+    <ul>
+      <li>Same degree-comparison rule as Week 1, now including radicals: treat &radic;(x&sup2;) as |x|, which becomes x for x&rarr;+&infin; but &minus;x for x&rarr;&minus;&infin;.</li>
+      <li>For lim<sub>x&rarr;&plusmn;&infin;</sub> of an expression with a radical, multiply top and bottom by the conjugate when direct substitution gives &infin;&minus;&infin;.</li>
+    </ul>
+    <h4>Continuity (the 3-part test)</h4>
+    <ul>
+      <li>f is continuous at x=a only if all three hold: (1) f(a) is defined, (2) lim<sub>x&rarr;a</sub> f(x) exists, (3) lim<sub>x&rarr;a</sub> f(x) = f(a).</li>
+    </ul>
+    <h4>The derivative (definition)</h4>
+    <div class="eq center">f&prime;(x) = <span class="limtag"><span class="op">lim</span><span class="sub">h&rarr;0</span></span> <span class="frac"><span class="num">f(x+h) &minus; f(x)</span><span class="den">h</span></span></div>
+    <ul><li>This is the slope of the tangent line at x &mdash; the instantaneous rate of change, built from the slow "slide two points together" method.</li></ul>
+    <h4>Fast derivative shortcuts</h4>
+    <ul>
+      <li>Power Rule: d/dx[x<sup>n</sup>] = n&middot;x<sup>n&minus;1</sup></li>
+      <li>Constant Multiple: d/dx[c&middot;f(x)] = c&middot;f&prime;(x)</li>
+      <li>Sum/Difference: d/dx[f(x) &plusmn; g(x)] = f&prime;(x) &plusmn; g&prime;(x)</li>
+      <li>Derivative of a constant is 0.</li>
+    </ul>
+    <h4>Using the derivative to estimate change</h4>
+    <ul><li>&Delta;y &asymp; (dy/dx)&middot;&Delta;x &mdash; a tiny nudge in x produces roughly (derivative) &times; (nudge size) change in y. This is the seed of every "marginal" idea in Week 3.</li></ul>
+  </div>
   </div><!-- /week2 -->
 
   <!-- =================================================================================================== WEEK 3 -->
@@ -2057,6 +2115,25 @@
     </div>
       <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Marginal propensity to consume and marginal propensity to save always add up to exactly 1 (MPS=1&minus;MPC) &mdash; every extra dollar gets fully split between spending and saving. And marginal-revenue product is a chain rule in disguise: revenue depends on quantity, quantity depends on workers, so their two rates just multiply straight through.</p></div>
   </section>
+
+  <div class="week-summary">
+    <span class="lbl">Week 3 Summary &mdash; Formulas &amp; Core Lesson</span>
+    <p class="bigidea">In business, "derivative" gets a new name: marginal. Marginal cost/revenue/profit is just the derivative, reinterpreted as "the approximate extra amount from one more unit." Then two shortcut rules for combined functions (product, quotient), and the single most important shortcut in calculus &mdash; the chain rule, for a function tucked inside another function.</p>
+    <h4>Marginal anything</h4>
+    <ul>
+      <li>Marginal Cost &asymp; C&prime;(x), Marginal Revenue &asymp; R&prime;(x), Marginal Profit &asymp; P&prime;(x) &mdash; each is the approximate cost/revenue/profit of producing <b>one more</b> unit, evaluated at the current production level x.</li>
+      <li>Marginal Propensity to Consume + Marginal Propensity to Save = 1 (MPS = 1 &minus; MPC) &mdash; every extra dollar of income is fully split between spending and saving.</li>
+    </ul>
+    <h4>Product Rule</h4>
+    <div class="eq center">d/dx[f(x)g(x)] = f&prime;(x)g(x) + f(x)g&prime;(x)</div>
+    <h4>Quotient Rule</h4>
+    <div class="eq center">d/dx<span class="frac"><span class="num">hi</span><span class="den">lo</span></span> = <span class="frac"><span class="num">lo&middot;hi&prime; &minus; hi&middot;lo&prime;</span><span class="den">lo&middot;lo</span></span></div>
+    <h4>Chain Rule</h4>
+    <ul>
+      <li>d/dx[f(g(x))] = f&prime;(g(x))&middot;g&prime;(x) &mdash; differentiate the "outside" function, leave the "inside" alone, then multiply by the derivative of the "inside."</li>
+      <li>Generalized Power Rule: d/dx[u<sup>n</sup>] = n&middot;u<sup>n&minus;1</sup>&middot;u&prime;, where u is any function of x.</li>
+    </ul>
+  </div>
   </div><!-- /week3 -->
 
   <!-- =================================================================================================== WEEK 4 -->
@@ -2615,6 +2692,30 @@
     <p style="text-align:center; color:var(--ink-soft); font-size:14.5px;">"A wild Exponential Function appeared! You use Differentiate! It is not very effective&hellip;" — the Pokemon-battle joke is that e<sup>x</sup> is basically immune to differentiation: no matter how many times you "attack" it with d/dx, it comes back completely unchanged (page 5). It's the perfect bookend to page 10's e<sup>2x</sup> "cloning" joke — differentiating exponential functions just doesn't wear them down the way it does everything else.</p>
       <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Take ln of both sides first, and refresher #1's log rules instantly turn ugly products, quotients, and powers into a plain sum &mdash; before you differentiate a single thing. It's also the only tool that can handle a variable base <em>and</em> a variable exponent at the same time (like x<sup>x</sup>).</p></div>
   </section>
+
+  <div class="week-summary">
+    <span class="lbl">Week 4 Summary &mdash; Formulas &amp; Core Lesson</span>
+    <p class="bigidea">Three brand-new derivative rules for ln x, e<sup>x</sup>, and b<sup>x</sup>. Then implicit differentiation, for when y isn't neatly solved-for and is tangled up with x in the same equation. Finally logarithmic differentiation &mdash; take ln of both sides first, and refresher-box log rules turn ugly products/quotients/powers into a plain sum before you ever differentiate.</p>
+    <h4>Derivatives of ln x, e<sup>x</sup>, b<sup>x</sup> (and their chain-rule versions)</h4>
+    <ul>
+      <li>d/dx[ln x] = 1/x, &nbsp; d/dx[ln u] = u&prime;/u</li>
+      <li>d/dx[e<sup>x</sup>] = e<sup>x</sup>, &nbsp; d/dx[e<sup>u</sup>] = e<sup>u</sup>&middot;u&prime;</li>
+      <li>d/dx[b<sup>x</sup>] = b<sup>x</sup>&middot;ln b, &nbsp; d/dx[b<sup>u</sup>] = b<sup>u</sup>&middot;ln b&middot;u&prime;</li>
+    </ul>
+    <h4>Implicit differentiation (recipe)</h4>
+    <ul>
+      <li>Differentiate both sides of the equation with respect to x, term by term.</li>
+      <li>Every time you differentiate a y-term, multiply by dy/dx (chain rule, since y is secretly a function of x).</li>
+      <li>Collect every dy/dx term on one side, factor it out, then divide to solve for dy/dx.</li>
+    </ul>
+    <h4>Logarithmic differentiation (recipe)</h4>
+    <ul>
+      <li>Take ln of both sides of y = (messy expression).</li>
+      <li>Use log rules to break the right side into a sum/difference of simpler logs.</li>
+      <li>Differentiate both sides implicitly &mdash; the left side becomes y&prime;/y.</li>
+      <li>Multiply both sides by y (the original right-hand expression) to solve for y&prime;.</li>
+    </ul>
+  </div>
   </div><!-- /week4 -->
 
   <!-- =================================================================================================== WEEK 5 -->
@@ -3195,6 +3296,37 @@
     </details>
       <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Every real optimization problem, no matter how different it looks on the surface, is the same 5 moves: name the quantity you're optimizing, use a given constraint to shrink it down to one variable, differentiate, solve for the critical value, then confirm which one actually answers the question that was asked.</p></div>
   </section>
+
+  <div class="week-summary">
+    <span class="lbl">Week 5 Summary &mdash; Formulas &amp; Core Lesson</span>
+    <p class="bigidea">You can differentiate a derivative &mdash; f&prime;&prime;, f&prime;&prime;&prime;, and beyond. Once you can, you unlock the payoff of the whole course: using f&prime; to find exactly where a function peaks and dips, and using that to solve real "what's the best choice?" business problems.</p>
+    <h4>Higher-order derivatives</h4>
+    <ul><li>f&prime;&prime;(x) is the derivative of f&prime;(x); f&prime;&prime;&prime;(x) is the derivative of that, and so on &mdash; just differentiate again, as many times as asked.</li></ul>
+    <h4>Increasing / decreasing (sign chart on f&prime;)</h4>
+    <ul>
+      <li>Find where f&prime;(x)=0 or is undefined &mdash; these split the number line into zones.</li>
+      <li>Test one point per zone in f&prime;(x): positive &rArr; f is increasing there; negative &rArr; f is decreasing there.</li>
+    </ul>
+    <h4>Relative extrema &mdash; First-Derivative Test</h4>
+    <ul>
+      <li>At a critical point (f&prime;=0 or undefined), if f&prime; switches + to &minus;, that's a <b>relative maximum</b>.</li>
+      <li>If f&prime; switches &minus; to +, that's a <b>relative minimum</b>.</li>
+      <li>If f&prime; doesn't change sign, it's neither &mdash; just a flat spot or a corner.</li>
+    </ul>
+    <h4>Absolute extrema on a closed interval [a,b]</h4>
+    <ul>
+      <li>Find every critical point inside (a,b), then evaluate f at each critical point <em>and</em> at both endpoints a and b.</li>
+      <li>The largest of those f-values is the absolute maximum; the smallest is the absolute minimum.</li>
+    </ul>
+    <h4>Applied optimization &mdash; the 5-step recipe</h4>
+    <ul>
+      <li>1. Name the quantity you're optimizing as a formula (often two variables).</li>
+      <li>2. Use a given constraint to shrink it down to one variable.</li>
+      <li>3. Differentiate.</li>
+      <li>4. Set the derivative to 0 and solve for the critical value.</li>
+      <li>5. Confirm it's actually the max/min being asked for (First-Derivative Test or endpoint check), then answer the original question in words.</li>
+    </ul>
+  </div>
   </div><!-- /week5 -->
 
 

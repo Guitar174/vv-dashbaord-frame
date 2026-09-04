@@ -142,6 +142,12 @@
   .refresher h3:first-of-type{margin-top:0;}
   .refresher p{margin:0 0 10px; font-size:15px;}
 
+  .core-lesson{margin-top:18px; border:1.5px solid var(--teal); border-radius:10px; padding:15px 19px;
+    background:color-mix(in srgb, var(--teal) 8%, var(--paper-raised));}
+  .core-lesson .lbl{font-family:ui-monospace,Consolas,monospace; font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:700; color:var(--teal); margin-bottom:6px; display:block;}
+  .core-lesson p{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink);}
+
   .stepsol{margin-top:14px;}
   .stepsol .stepline{font-weight:700; font-size:15.5px; color:var(--ink); margin:20px 0 8px;}
   .stepsol .stepline:first-child{margin-top:0;}
@@ -496,6 +502,7 @@
     <p class="page-title">Mental break</p>
     <p class="joke">"Want to hear a joke about limits?" &mdash; "Okay." &mdash; <b>"DNE."</b></p>
     <p style="text-align:center; color:var(--ink-soft); font-size:14px;">(The joke never arrives — it Does Not Exist. That's the whole joke.)</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>A limit is just the number a function walks toward as x sneaks up on a target. Check the left path and right path separately &mdash; agree, and that's the limit; disagree, and it's DNE. When plugging in gives a broken 0/0, factor-and-cancel (or multiply by the conjugate) usually reveals the real number hiding underneath.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -630,6 +637,7 @@
     <p class="page-title">Mental break — and a real warning hiding inside the joke</p>
     <p>Left picture: as x runs off to &infin;, x, x&sup2;, x&sup3;, x&#8308; all shoot off too — just faster and faster (that's the joke: more &infin; symbols for higher powers).</p>
     <div class="callout warn"><span class="lbl">The mistake in the right picture</span>lim<sub>x&rarr;8</sub> 1/(x&minus;8) really is &infin; (correct). But then a student guessed lim<sub>x&rarr;5</sub> 1/(x&minus;5) = <b>5</b> — mixing up "the number we're approaching" with "the answer." The real answer is DNE: for x&gt;5 the function is positive (heading to +&infin;), for x&lt;5 it's negative (heading to &minus;&infin;), and those two don't match — so it's not 5, and it's not even a single infinity, it's DNE.</div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Some limits don't settle on a number at all &mdash; they run away to &plusmn;&infin;. The two-step trick (check that 1/f&rarr;0, then check the sign nearby) tells you which direction, and everywhere a limit shoots off to &plusmn;&infin; is exactly where a vertical asymptote lives.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -698,6 +706,7 @@
       <li>As <b>x&rarr;&infin;</b>: the wiggling calms down and the curve settles onto a flat height — a horizontal asymptote.</li>
     </ul>
     <div class="try"><span class="lbl">Before writing down exact numbers</span>Read the precise heights off your own printed copy of this graph — that's easiest on the original picture rather than a redrawn one, especially right around x=0 as flagged above. What's shown above is the <em>shape</em> of each answer (finite / +&infin; / &minus;&infin; / DNE); slot in your graph's real numbers using the same finger-sliding method.</div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Zooming out instead of zooming in: for a polynomial, only the single biggest power matters way out at the edges. For a fraction, just compare the top power to the bottom power &mdash; bigger top wins to &plusmn;&infin;, bigger bottom shrinks to 0, a tie settles on the ratio of the leading numbers &mdash; and that settled value is a horizontal asymptote.</p></div>
   </section>
   </div><!-- /week1 -->
 
@@ -821,6 +830,7 @@
       </ol>
       <div class="answer">&minus;2/3</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>The top-power-vs-bottom-power cheat sheet still works once square roots get involved &mdash; just remember &radic;(x&sup2;)=|x|, which can quietly flip a sign when x&rarr;&minus;&infin;. And when a limit looks like &infin;&minus;&infin;, multiplying by the conjugate turns it into an ordinary fraction you already know how to handle.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1044,6 +1054,7 @@
       </ol>
       <div class="answer">(&minus;&infin;, &minus;1] &cup; [1, &infin;)</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>A function is continuous at a exactly when three things line up: f(a) exists, the limit exists, and they're equal &mdash; no holes, no jumps. Polynomials and rational functions are automatically continuous everywhere except where they'd divide by zero, which is precisely why a sign chart (factor, find the zeros, test one point per zone) can solve any inequality.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1222,6 +1233,7 @@
       <div class="answer">29.1 not continuous at: x = &minus;2 and x = 2</div>
       <div class="answer">29.2 not differentiable at: x = &minus;2, x = 0, and x = 2</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Sign charts work on fractions too &mdash; with one extra rule: the top's zeros are allowed, but the bottom's zeros always get thrown out. Then the whole course pivots: the derivative is defined as the limit of a slope formula (the difference quotient), measuring the exact steepness of the tangent line at one single point.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1277,6 +1289,7 @@
         <div class="answer">20x&sup3; &minus; 2</div>
       </div>
     </details>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Four plug-and-go shortcuts &mdash; a constant's derivative is 0, the power rule brings the exponent down and shrinks it by one, a constant factor rides along untouched, and sums/differences differentiate piece by piece &mdash; replace the slow "definition with h" method for good.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1393,6 +1406,7 @@
       <div class="answer">9&pi; &asymp; 28.3 cubic feet of extra volume per extra foot of radius, right when r=1.5 ft</div>
     </div>
     <p>In plain words: right at the moment the balloon's radius is 1.5 feet, if you nudged the radius up by a tiny bit more, the volume would balloon up (pun intended) about 28.3 times as fast as the radius does. This is exactly why blowing up a balloon feels like it takes almost no effort at first, and then suddenly gets much harder — as r grows, dV/dr = 4&pi;r&sup2; grows too, so the same little puff of air adds relatively less to a bigger balloon.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>A derivative isn't only a slope &mdash; it's also an instantaneous rate of change, and &Delta;y&asymp;(dy/dx)&middot;&Delta;x lets you estimate what happens when a quantity moves by exactly one unit. That one idea is the seed of every "marginal" concept coming in Week 3.</p></div>
   </section>
   </div><!-- /week2 -->
 
@@ -1584,6 +1598,7 @@
       <div class="answer">Actual: $248.05</div>
     </div>
     <p>Look how close those are — $248 (the derivative's quick estimate) vs. $248.05 (the real, exact answer). That's not luck: it's Week 2 page 38's "&Delta;y &asymp; dy/dx when x changes by 1" rule, caught red-handed actually working in a real example.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>"Marginal" is just business-speak for "the derivative." Marginal cost/revenue approximates the cost/revenue of exactly one more unit &mdash; because that's precisely what Week 2's &Delta;x=1 approximation gives you, now aimed at money instead of an abstract y.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1737,6 +1752,7 @@
     </figure>
     <p class="page-title">Mental break</p>
     <p style="text-align:center; color:var(--ink-soft); font-size:14.5px;">The comic draws the quotient rule using cartoon stick-figure icons instead of f and g — same formula, sillier symbols: (bottom icon &middot; d/dt of top icon &minus; top icon &middot; d/dt of bottom icon), all over (bottom icon)&sup2;. It's the exact quotient rule from page 12, just in costume.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>You can't just multiply (or divide) two derivatives together. Products need f&prime;g+fg&prime;; quotients need (lo&middot;hi&prime;&minus;hi&middot;lo&prime;)/lo&middot;lo &mdash; watch the subtraction order and remember the bottom gets squared, not just repeated.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -1899,6 +1915,7 @@
     <p class="page-title">Mental break — a joke that's secretly a hint</p>
     <p class="joke">"Not sure if I should use the chain rule or the power rule"</p>
     <p>The joke is that this is a fake dilemma — as Example 42 showed, the "general power rule" (something to a power) <b>is</b> the chain rule, just for the extremely common special case where the outer function happens to be "raise to a power." Any time you see (stuff)<sup>n</sup>, you're always using both at once: power rule on the outside, chain rule to account for the inside.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Whenever one function is nested inside another, differentiate the outside first (leaving the inside completely alone), then multiply by the derivative of the inside. The "general power rule" for (stuff)<sup>n</sup> isn't a separate rule at all &mdash; it's just this chain rule's single most common special case.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -2038,6 +2055,7 @@
       <div class="answer">dr/dm at m=9 is 10.71</div>
       <p style="margin-top:10px; font-size:14.5px;">In plain words: this manufacturer currently has 9 employees. Hiring a 10th one would bring in approximately an extra <b>$10.71 per day</b> in revenue. That's the entire payoff of this long problem — one dollar figure, telling the manufacturer whether hiring is worth it.</p>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Marginal propensity to consume and marginal propensity to save always add up to exactly 1 (MPS=1&minus;MPC) &mdash; every extra dollar gets fully split between spending and saving. And marginal-revenue product is a chain rule in disguise: revenue depends on quantity, quantity depends on workers, so their two rates just multiply straight through.</p></div>
   </section>
   </div><!-- /week3 -->
 
@@ -2296,6 +2314,7 @@
     </figure>
     <p class="page-title">Mental break</p>
     <p style="text-align:center; color:var(--ink-soft); font-size:14.5px;">The comic: a "d/dx" character shoots a wild e<sup>2x</sup> — and instead of vanishing, it splits into <em>two</em> identical e<sup>2x</sup>'s sitting on the couch. That's a cute, literal picture of the chain rule fact from this page's neighbors: d/dx(e<sup>2x</sup>) = 2&middot;e<sup>2x</sup> — differentiating e<sup>2x</sup> doesn't destroy it or turn it into something new, it just "duplicates" it (multiplies it by the constant 2, drawn here as two copies instead of one).</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Three new building-block rules, none of which the ordinary power rule can touch (the variable is in the wrong spot &mdash; the exponent, not the base): d/dx(ln x)=1/x, d/dx(e<sup>x</sup>)=e<sup>x</sup> (the one function that's its own derivative), and d/dx(b<sup>x</sup>)=b<sup>x</sup>&middot;ln b.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -2448,6 +2467,7 @@
       <div class="finalhead">Final Answer</div>
       <div class="eq center">y&prime; = <span class="frac"><span class="num">y&sup2;</span><span class="den">1&minus;xy</span></span> &nbsp;(dividing top and bottom by the shared factor of 2)</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>When y can't be isolated on its own, differentiate both sides of the equation anyway. Every single time you differentiate a y, tack on a &middot;(dy/dx) &mdash; then just solve the resulting equation for dy/dx with ordinary algebra.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -2593,6 +2613,7 @@
     </figure>
     <p class="page-title">Mental break — the whole week's punchline</p>
     <p style="text-align:center; color:var(--ink-soft); font-size:14.5px;">"A wild Exponential Function appeared! You use Differentiate! It is not very effective&hellip;" — the Pokemon-battle joke is that e<sup>x</sup> is basically immune to differentiation: no matter how many times you "attack" it with d/dx, it comes back completely unchanged (page 5). It's the perfect bookend to page 10's e<sup>2x</sup> "cloning" joke — differentiating exponential functions just doesn't wear them down the way it does everything else.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Take ln of both sides first, and refresher #1's log rules instantly turn ugly products, quotients, and powers into a plain sum &mdash; before you differentiate a single thing. It's also the only tool that can handle a variable base <em>and</em> a variable exponent at the same time (like x<sup>x</sup>).</p></div>
   </section>
   </div><!-- /week4 -->
 
@@ -2736,6 +2757,7 @@
       <div class="finalhead">Final Answer</div>
       <div class="eq center">f<sup>(n)</sup>(x) = &minus;(x+n+2)e<sup>x</sup></div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>f itself can be differentiated again and again &mdash; f&prime;&prime;, f&prime;&prime;&prime;, f<sup>(n)</sup> &mdash; using the exact same rules as always, just repeated. For many functions, computing the first few by hand reveals a clean, guessable pattern for the general nth derivative.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -2826,6 +2848,7 @@
       <div class="finalhead">Final Answer</div>
       <div class="answer">Increasing on (0,1)&cup;(2,&infin;); decreasing on (&minus;&infin;,0)&cup;(1,2)</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>The SIGN of f&prime; &mdash; not its exact value &mdash; tells you whether the graph is climbing (f&prime;&gt;0, increasing) or falling (f&prime;&lt;0, decreasing). Build a sign chart on f&prime; exactly the same way Week 2 built one on f itself.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -2980,6 +3003,7 @@
       <div class="finalhead">Final Answer</div>
       <div class="answer">Relative maximum (&minus;2, 4/e&sup2;) &asymp; (&minus;2, 0.541); relative minimum (0, 0)</div>
     </div>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>A relative extremum can only hide where f&prime;=0 or f&prime; doesn't exist (a critical value) &mdash; but finding one is not a guarantee. Only an actual sign CHANGE in f&prime; confirms it: + to &minus; is a maximum, &minus; to + is a minimum, no change means no extremum at all.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -3038,6 +3062,7 @@
       <div class="answer">Absolute maximum: 32, at x=&minus;2 &nbsp;&middot;&nbsp; Absolute minimum: &minus;27/16, at x=3/2</div>
     </div>
     <p style="color:var(--ink-soft); font-size:14.5px;">Worth noticing: the absolute max happened at an <em>endpoint</em>, not at either critical point — exactly the reason page 20 insists you always check endpoints too.</p>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>On a closed interval, an absolute max and min are always guaranteed to exist. Find them with one procedure: evaluate f at every critical point AND both endpoints, then just pick the largest and smallest number from that whole list.</p></div>
   </section>
 
   <hr class="rule"/>
@@ -3168,6 +3193,7 @@
         <div class="answer">750 ft by 1125 ft, maximum area 843,750 sq ft</div>
       </div>
     </details>
+      <div class="core-lesson"><span class="lbl">Core Lesson</span><p>Every real optimization problem, no matter how different it looks on the surface, is the same 5 moves: name the quantity you're optimizing, use a given constraint to shrink it down to one variable, differentiate, solve for the critical value, then confirm which one actually answers the question that was asked.</p></div>
   </section>
   </div><!-- /week5 -->
 

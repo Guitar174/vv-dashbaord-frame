@@ -192,7 +192,7 @@ svg text{font-family:inherit}
     <li>Actual = <b>AmountTHB (exc.vat)</b> from the Export sheet of Stock Card_20261218, net of credit notes. Rows with <b>doc2digit T4</b> (and G4, which has no rows) are excluded; all other documents are included, matching the Excel pivot rules.</li>
     <li>Target = Target sheet, Frame Non-Thelios and Frame Thelios, matched on sales code. Thelios sales people are B0230 and C0219; all their sales count against the Thelios target.</li>
     <li>B0227 (จ๋า) = Non-Thelios target plus the Thelios WDA target (833,333 in January). In the Target sheet that row shows the name สงกรณ์ (former code B0208) next to code B0227; the Export sheet shows B0227 as ธนกฤต (จ๋า).</li>
-    <li><b>Adjustments:</b> per notes in the sales-target sheet, B0226 22,968.00 and C0233 103,457.93 are subtracted from Dec 2026 and added to Nov 2026 ("use this amount compensate to Nov"). They apply to the Overview, Scorecard and Target charts only; Brand and Customer tabs use the raw Export. B0226's Dec 2026 actual to date (22,405) is slightly smaller than its adjustment, so it shows about −563.</li>
+    <li><b>Adjustments:</b> per the notes in the sales-target sheet, B0226 22,968.00 and C0233 103,457.93 are subtracted from Dec 2026 actual (nothing is added to another month). They apply to the Overview, Scorecard and Target charts; Brand and Customer tabs use the raw Export. B0226's Dec 2026 actual to date (22,405) is slightly smaller than its adjustment, so it shows about −563.</li>
     <li><b>Target to date</b> = complete months in full plus the current month prorated by days elapsed. <b>Run-rate</b> = current-month actual ÷ days elapsed × days in month.</li>
     <li><b>vs 2025</b> compares complete months only (the current month is partial), for the same sales people and months.</li>
     <li>The Brand and customer filters change actuals only. Targets are not set by brand or customer, so achievement is shown as "n/a" while a Brand filter is active.</li>
@@ -219,7 +219,7 @@ const col=p=>p==null?'#94A3B8':p>=100?'#10B981':p>=90?'#F59E0B':'#EF4444';
 const T={};D.targets.forEach(t=>T[t.code]=t);
 const byCode={};
 D.act.forEach(([y,c,m,b,si,a,q])=>{(byCode[c]=byCode[c]||[]).push({y,c,m,b,s:si,a})});
-(D.adj||[]).forEach(j=>{(byCode[j.code]=byCode[j.code]||[]).push({y:2026,c:j.code,m:j.frm,b:'(adjustment)',s:0,a:-j.amt,adj:1},{y:2026,c:j.code,m:j.to,b:'(adjustment)',s:0,a:j.amt,adj:1})});
+(D.adj||[]).forEach(j=>{(byCode[j.code]=byCode[j.code]||[]).push({y:2026,c:j.code,m:j.frm,b:'(adjustment)',s:0,a:-j.amt,adj:1})});
 const allBrands=(()=>{const m={};D.targets.forEach(t=>(byCode[t.code]||[]).forEach(r=>{if(r.y==2026&&!r.adj)m[r.b]=(m[r.b]||0)+r.a}));return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(x=>x[0])})();
 const F={rep:[],group:[],region:[],month:[],brand:[]};
 const st={basis:'todate',cum:false,sort:'ach',dir:-1,exp:new Set()};
@@ -428,8 +428,8 @@ function render(){
   // banner
   const bn=[];
   const q4=[9,10].filter(i=>i<aM&&mon(i));
-  if(q4.length){const c=sum(q4.map(i=>ag.a[i])),p=sum(q4.map(i=>ag.l[i]));if(p>0&&c/p<.6)bn.push(`<div class="banner"><b>Data check:</b> ${rangeLbl(q4)} 2026 actual is only ${fp(c/p*100)} of the same months in 2025 (${fmtM(c)} vs ${fmtM(p)}). Invoice lines for Oct–Dec are also roughly a quarter of September's. Please confirm the Export sheet contains all Q4 invoices before presenting these months.</div>`)}
-  if(!brandOn()&&D.adj&&D.adj.some(j=>F.rep.length==0?true:F.rep.includes(j.code)))bn.push(`<div class="banner info"><b>Adjustments applied:</b> ${D.adj.map(j=>`${esc(T[j.code].nick)} (${j.code}) −${fmtN(j.amt)} from ${MON[j.frm]} 26 → ${MON[j.to]} 26`).join('; ')}. Year-to-date totals are unchanged; only the month changes. Brand and customer views are unadjusted.</div>`);
+  if(q4.length){const c=sum(q4.map(i=>ag.a[i])),p=sum(q4.map(i=>ag.l[i]));if(p>0&&c/p<.6)bn.push(`<div class="banner info"><b>Q4 slowdown:</b> ${rangeLbl(q4)} 2026 actual is ${fp(c/p*100)} of the same months in 2025 (${fmtM(c)} vs ${fmtM(p)}).${(()=>{if(brandOn())return '';const pre=monthIdx.filter(i=>i<9&&mon(i)),post=monthIdx.filter(i=>i>=9&&i<=aM&&mon(i));const pt=sum(pre.map(i=>ag.t[i])),pa=sum(pre.map(i=>ag.a[i])),qt=sum(post.map(i=>i<aM?ag.t[i]:ag.t[i]*frac)),qa=sum(post.map(i=>ag.a[i]));return pt>0&&qt>0?` Against target: Jan–Sep ${fp(pct(pa,pt))}, Oct to date ${fp(pct(qa,qt))}.`:''})()}</div>`)}
+  if(!brandOn()&&D.adj&&D.adj.some(j=>F.rep.length==0?true:F.rep.includes(j.code)))bn.push(`<div class="banner info"><b>Adjustments applied:</b> ${D.adj.map(j=>`${esc(T[j.code].nick)} (${j.code}) −${fmtN(j.amt)} from ${MON[j.frm]} 26`).join('; ')}. Nothing is added back to another month, so actual to date is lower by ${fmtN(D.adj.filter(j=>!F.rep.length||F.rep.includes(j.code)).reduce((s,j)=>s+j.amt,0))}. Brand and customer views are unadjusted.</div>`);
   if(brandOn())bn.push(`<div class="banner info">A Brand filter is active. Targets are not set by brand, so achievement and gap show "n/a".</div>`);
   document.getElementById('banner').innerHTML=bn.join('');
   // KPIs

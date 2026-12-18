@@ -141,7 +141,7 @@ svg text{font-family:inherit}
     <div class="panel">
       <div class="row"><div><h4 id="mTitle">Monthly: target vs actual</h4><div class="hint" id="mHint">Translucent bar on the last month = run-rate projection to month end. Hover for values.</div></div>
         <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="tog" id="viewTog"></span><span class="tog" id="cumTog"></span></span></div>
-      <div class="legend" id="mLegend"><span><i style="background:#EF4444"></i>Target 2026</span><span><i style="background:#2563EB"></i>Actual 2026</span><span><i style="background:rgba(37,99,235,.25)"></i>Run-rate (projected)</span><span><i style="background:var(--ly)"></i>Actual 2025</span></div>
+      <div class="legend" id="mLegend"><span><i style="background:#EF4444;border-radius:50%"></i>Target 2026</span><span><i style="background:#BFEAF2;border-radius:50%"></i>Run Rate 2026 (proj.)</span><span><i style="background:#0891B2;border-radius:50%"></i>Actual 2026</span><span><i style="background:#94A3B8;border-radius:50%"></i>Actual 2025</span></div>
       <div id="cMonth"></div>
     </div>
 
@@ -285,27 +285,29 @@ function basisSeg(){const el=document.getElementById('basisSeg');el.innerHTML=[[
 
 // ---------- charts
 function monthChart(t,a,l,cum,showT,rrExtra){
-  const W=680,H=290,L=48,R=10,Tp=12,Bt=28;
+  const W=680,H=300,L=48,R=10,Tp=12,Bt=40;
   const ser=x=>cum?x.map((_,i)=>sum(x.slice(0,i+1))):x;
   const T_=ser(t),A_=ser(a).map((v,i)=>i>aM?null:v),L_=ser(l);
-  const mx=Math.max(...(showT?T_:[0]),...A_.filter(v=>v!=null),...L_,(cum?0:rrExtra+a[aM]),1)*1.08;
+  const mx=Math.max(...(showT?T_:[0]),...A_.filter(v=>v!=null),...L_,(cum?0:rrExtra+a[aM]),1)*1.1;
   const x=i=>L+(W-L-R)*(i+.5)/12,y=v=>Tp+(H-Tp-Bt)*(1-v/mx);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
   for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#64748B">${fmtM(v)}</text>`}
-  const bw=(W-L-R)/12*(showT?.34:.5);
+  const bw=(W-L-R)/12*.3;
   for(let i=0;i<12;i++){
     const on=mon(i),op=on?1:.3;
-    const h=`<b>${MON[i]} 2026</b>${on?'':' (filtered out)'}<br>${showT?`Target ${fmtM(t[i])}<br>`:''}Actual ${i>aM?'–':fmtM(a[i])}${i==aM?' (to '+aDay+' '+MON[aM]+')':''}${i==aM&&!cum?'<br>Run-rate '+fmtM(a[i]+rrExtra):''}<br>2025 ${fmtM(l[i])}${showT&&t[i]>0&&i<=aM?'<br>Achieved '+fp(pct(a[i],t[i])):''}`;
-    if(showT)s+=`<rect x="${x(i)-bw-1}" y="${y(T_[i])}" width="${bw}" height="${Math.max(0,y(0)-y(T_[i]))}" fill="#EF4444" opacity="${op}" rx="2"/>`;
-    const ax=showT?x(i)+1:x(i)-bw/2;
+    const h=`<b>${MON[i]} 2026</b>${on?'':' (filtered out)'}<br>${showT?`Target ${fmtM(t[i])}<br>`:''}Actual ${i>aM?'–':fmtM(a[i])}${i==aM?' (to '+aDay+' '+MON[aM]+')':''}${i==aM&&!cum?'<br>Run-rate '+fmtM(a[i]+rrExtra):''}<br>2025 ${fmtM(l[i])}${showT&&t[i]>0&&i<=aM?'<br>Achieved '+fp(pct(A_[i],T_[i])):''}`;
+    s+=`<rect x="${x(i)-bw-1}" y="${y(Math.max(L_[i],0))}" width="${bw}" height="${Math.abs(y(L_[i])-y(0))}" fill="#94A3B8" opacity="${op}" rx="2"/>`;
+    const ax=x(i)+1;
     if(A_[i]!=null){
-      if(i==aM&&!cum&&rrExtra>0)s+=`<rect x="${ax}" y="${y(Math.max(A_[i],0)+rrExtra)}" width="${bw}" height="${y(Math.max(A_[i],0))-y(Math.max(A_[i],0)+rrExtra)}" fill="rgba(37,99,235,.25)" stroke="#2563EB" stroke-dasharray="3 2" rx="2" opacity="${op}"/>`;
-      s+=`<rect x="${ax}" y="${y(Math.max(A_[i],0))}" width="${bw}" height="${Math.abs(y(A_[i])-y(0))}" fill="#2563EB" opacity="${op}" rx="2"/>`}
-    s+=`<text x="${x(i)}" y="${H-9}" text-anchor="middle" font-size="11" fill="${on?'#64748B':'#CBD5E1'}">${MON[i]}</text>`;
+      const top=Math.max(A_[i],0);
+      if(i==aM&&!cum&&rrExtra>0)s+=`<rect x="${ax}" y="${y(top+rrExtra)}" width="${bw}" height="${y(top)-y(top+rrExtra)}" fill="#BFEAF2" opacity="${op}" rx="2"/>`;
+      s+=`<rect x="${ax}" y="${y(top)}" width="${bw}" height="${Math.abs(y(A_[i])-y(0))}" fill="#0891B2" opacity="${op}" rx="2"/>`}
+    s+=`<text transform="translate(${x(i)+4},${H-Bt+14}) rotate(-45)" text-anchor="end" font-size="11" fill="${on?'#64748B':'#CBD5E1'}">${MON[i]}</text>`;
     s+=`<rect x="${x(i)-bw-4}" y="${Tp}" width="${2*bw+8}" height="${H-Tp-Bt}" fill="transparent" ${tp(h)}/>`;
   }
-  s+=`<polyline fill="none" stroke="#F59E0B" stroke-width="2" points="${L_.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
-  L_.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="#F59E0B"/>`});
+  if(showT){
+    s+=`<polyline fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="5 3" points="${T_.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    T_.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="#EF4444"/>`})}
   return s+'</svg>';
 }
 function achChart(rs){

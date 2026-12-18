@@ -196,6 +196,7 @@ svg text{font-family:inherit}
 
 <section class="tabcontent" id="t6">
   <h3 class="section-title">Sales orders — B1 · A3 · BC · B3</h3>
+  <div class="note" style="margin:-6px 0 12px">Only orders of these sales codes: B0210 · B0226 · B0227 · B0230 · B0248 · B0253 · B0223 · C0233 · C0239 · C0244 · C0253 · C0219, with order numbers starting B1 / A3 / BC / B3.</div>
   <div class="cards" id="soK"></div>
   <div class="panel"><h4>Orders by month</h4><div class="hint" id="soHint"></div>
     <div class="legend rleg" style="justify-content:flex-start"><span><i style="background:#0891B2"></i>Active orders</span><span><i style="background:#EF4444"></i>Cancelled</span></div><div id="soChart"></div></div>
@@ -203,7 +204,6 @@ svg text{font-family:inherit}
     <div class="panel"><h4>By status</h4><div class="hint">Status code on the order (cancelled = code contains ยกเลิก).</div><div class="rscroll" style="max-height:380px"><table class="rt" id="soStat"></table></div></div>
     <div>
       <div class="panel"><h4>By sales person</h4><div class="tw"><table class="rt" id="soRep"></table></div></div>
-      <div class="panel"><h4>By order prefix</h4><div class="tw"><table class="rt" id="soPre"></table></div></div>
     </div>
   </div>
   <div class="panel"><div class="rhead"><h4>Order list</h4><span style="display:flex;gap:8px;align-items:center"><input id="soQ" placeholder="Search no. / customer / status" style="border:1px solid var(--border);border-radius:6px;padding:5px 9px;font:inherit;font-size:12px;width:230px"><span class="tog" id="soTog"></span><button class="xbtn" onclick="exportT('so')">Export Excel</button></span></div><div class="hint" id="soListHint"></div><div class="rscroll" style="max-height:560px"><table class="rt" id="soTbl"></table></div></div>
@@ -521,14 +521,15 @@ window.exportT=k=>{const csv='\ufeff'+rExport[k].map(r=>r.map(v=>{v=String(v);re
 // ---------- Sales Orders tab
 const soSt={view:'active',q:''};
 const isCanc=r=>r[4].includes('ยกเลิก');
+const SOC=new Set(['B0210','B0226','B0227','B0230','B0248','B0253','B0223','C0233','C0239','C0244','C0253','C0219']);
 function soTab(){
-  const S=D.so,nick=Object.fromEntries(D.targets.map(t=>[t.code,t.nick]));
+  const S=D.so,nick={...Object.fromEntries(D.targets.map(t=>[t.code,t.nick])),B0248:'แอน (BKK)',B0253:'อร',C0253:'น็อต'};
   const lim=F.rep.length||F.group.length||F.region.length,codes=new Set(sellers().map(t=>t.code));
-  const all=S.rows.filter(r=>!lim||codes.has(r[3]));
+  const all=S.rows.filter(r=>SOC.has(r[3])&&(!lim||codes.has(r[3])));
   const act=all.filter(r=>!isCanc(r)),can=all.filter(isCanc);
   const val=a=>sum(a.map(r=>r[5])),zero=act.filter(r=>r[5]==0).length;
   document.getElementById('soK').innerHTML=`
-   <div class="card"><div class="label">Orders (all)</div><div class="value">${fmtN(all.length)}</div><div class="sub">${lim?'Filtered by sales person / group / region':'All sales people'} · to ${S.asof}</div></div>
+   <div class="card"><div class="label">Orders (all)</div><div class="value">${fmtN(all.length)}</div><div class="sub">${lim?'Filtered by sales person / group / region':'These 12 sales codes'} · to ${S.asof}</div></div>
    <div class="card"><div class="label">Active orders</div><div class="value">${fmtN(act.length)}</div><div class="sub">${fmtN(zero)} with no value yet (0)</div></div>
    <div class="card"><div class="label">Active order value</div><div class="value">${fmtM(val(act))}</div><div class="sub">Sales (LCY), ex-VAT</div></div>
    <div class="card"><div class="label">Cancelled</div><div class="value">${fmtN(can.length)}</div><div class="sub">${all.length?fp(can.length/all.length*100):'n/a'} of all orders</div></div>`;
@@ -554,8 +555,6 @@ function soTab(){
   const grp=(keyf,lab)=>{const m={};all.forEach(r=>{const k=keyf(r);const o=m[k]=m[k]||{k,n:0,a:0,c:0,v:0};o.n++;if(isCanc(r))o.c++;else{o.a++;o.v+=r[5]}});return Object.values(m).sort((a,b)=>b.v-a.v)};
   const tb=(id,rows,h)=>document.getElementById(id).innerHTML=`<thead><tr><th class="l">${h}</th><th>Orders</th><th>Active</th><th>Cancelled</th><th>Active value</th></tr></thead><tbody>${rows.map(o=>`<tr><td class="l">${esc(o.lab)}</td><td class="tnum">${fmtN(o.n)}</td><td class="tnum">${fmtN(o.a)}</td><td class="tnum">${fmtN(o.c)}</td><td class="tnum">${fmtN(o.v)}</td></tr>`).join('')}</tbody><tfoot><tr><td class="l">Total</td><td class="tnum">${fmtN(all.length)}</td><td class="tnum">${fmtN(act.length)}</td><td class="tnum">${fmtN(can.length)}</td><td class="tnum">${fmtN(val(act))}</td></tr></tfoot>`;
   tb('soRep',grp(r=>r[3]).map(o=>({...o,lab:o.k?(nick[o.k]?nick[o.k]+' ('+o.k+')':o.k):'(no sales person)'})),'Sales person');
-  tb('soPre',grp(r=>r[0].slice(0,2)).map(o=>({...o,lab:o.k})),'Prefix');
-  document.querySelectorAll('#soPre tbody td.l').forEach(()=>{});
   // list
   document.getElementById('soTog').innerHTML=[['active','Active'],['cancelled','Cancelled'],['all','All']].map(([v,l])=>`<button class="${soSt.view==v?'on':''}" onclick="soSt.view='${v}';render()">${l}</button>`).join('');
   const q=soSt.q.trim().toLowerCase();

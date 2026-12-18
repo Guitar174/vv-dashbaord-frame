@@ -91,6 +91,13 @@ tbody tr.rep-row{cursor:pointer}tbody tr.rep-row:hover{background:var(--accent-g
 tfoot td{font-weight:700;background:var(--surface-alt);border-top:2px solid var(--border)}
 tr.detail-row td{background:var(--surface-alt);padding:6px 10px;white-space:normal}
 tr.detail-row table{font-size:11px}tr.detail-row th{background:#EFF6FF;cursor:default;padding:4px 7px}tr.detail-row td{padding:4px 7px;background:transparent;border-bottom:1px solid var(--border-light)}
+.rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}@media(max-width:1200px){.rgrid{grid-template-columns:1fr}}
+.rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.rhead h4{margin:0}
+.xbtn{background:var(--accent-dark);color:#fff;border:0;border-radius:4px;font-size:11px;padding:4px 10px;cursor:pointer}
+.rleg{justify-content:center;margin:2px 0 8px}.rleg i{border-radius:50%;width:12px;height:12px}
+table.rt{font-size:12px}table.rt th{font-size:10.5px;background:transparent;padding:6px 9px;border-bottom:1px solid var(--border)}table.rt td{padding:6px 9px}
+table.rt th.l,table.rt td.l{text-align:left}table.rt tfoot td{background:#F1F5F9;border-top:1px solid var(--border)}
+.rscroll{max-height:640px;overflow:auto}.rscroll td.l{white-space:normal}.rscroll td,.rscroll th{padding:6px 7px}.rscroll th{position:sticky;top:0;background:#fff;z-index:1}
 .tw{overflow-x:auto}.tnum{font-variant-numeric:tabular-nums}
 .mb{display:inline-block;height:7px;border-radius:4px;vertical-align:middle;background:var(--border);width:70px;position:relative;overflow:hidden;margin-left:6px}.mb i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
 .ins{list-style:none}.ins li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light);font-size:13px;line-height:1.5}.ins li:last-child{border:0}
@@ -153,10 +160,13 @@ svg text{font-family:inherit}
 </section>
 
 <section class="tabcontent" id="t2">
-  <h3 class="section-title">Scorecard by sales person</h3>
-  <div class="panel">
-    <div class="hint">Click a header to sort. Click a row to expand the month-by-month detail. Run-rate projection = actual in complete months + latest month projected to month end.</div>
-    <div class="tw"><table id="tbl"></table></div>
+  <h3 class="section-title">Frames — Target vs Actual / Run Rate</h3>
+  <div class="rgrid">
+    <div>
+      <div class="panel"><div class="legend rleg"><span><i style="background:#EF4444"></i>Target 2026</span><span><i style="background:#BFEAF2"></i>Run Rate 2026 (proj.)</span><span><i style="background:#0891B2"></i>Actual 2026</span><span><i style="background:#94A3B8"></i>Actual 2025</span></div><div id="rChart"></div></div>
+      <div class="panel"><div class="rhead"><h4>By sales person <span class="note">(click a header to sort)</span></h4><button class="xbtn" onclick="exportT('rep')">Export Excel</button></div><div class="tw"><table class="rt" id="tblRep"></table></div></div>
+    </div>
+    <div class="panel"><div class="rhead"><h4 id="shopTitle">Shops</h4><button class="xbtn" onclick="exportT('shop')">Export Excel</button></div><div class="rscroll"><table class="rt" id="tblShop"></table></div></div>
   </div>
 </section>
 
@@ -440,6 +450,58 @@ function insights(rs,o,ag){
   document.getElementById('insights').innerHTML=L.join('');
 }
 
+// ---------- Target vs Actual / Run Rate tab (reference layout)
+const fN=v=>Math.round(v).toLocaleString('en-US');
+const rst={repSort:null,repDir:1};
+let rExport={rep:[],shop:[]};
+function refChart(ag){
+  const W=700,H=300,L=64,R=10,Tp=10,Bt=40,rrE=mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0;
+  const rr=monthIdx.map(i=>i<aM?ag.a[i]:i==aM?ag.a[i]+rrE:null);
+  const mx0=Math.max(...ag.t,...ag.l,...ag.a.map((v,i)=>i<=aM?v:0),...rr.filter(v=>v!=null),1);
+  const step=(()=>{const r=mx0/5,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p})(),mx=Math.ceil(mx0/step)*step;
+  const x=i=>L+(W-L-R)*(i+.5)/12,y=v=>Tp+(H-Tp-Bt)*(1-v/mx),bw=(W-L-R)/12*.24;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  for(let v=0;v<=mx+1;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#64748B">${fN(v)}</text>`;
+  for(let i=0;i<12;i++){
+    const on=mon(i),op=on?1:.3,c=x(i);
+    const h=`<b>${MON[i]} 2026</b>${on?'':' (filtered out)'}<br>Target ${brandOn()?'n/a':fN(ag.t[i])}<br>Actual 2026 ${i>aM?'–':fN(ag.a[i])}<br>Run rate ${rr[i]==null?'–':fN(rr[i])}<br>Actual 2025 ${fN(ag.l[i])}`;
+    const bar=(dx,v,f)=>v==null?'':`<rect x="${c+dx}" y="${y(Math.max(v,0))}" width="${bw}" height="${Math.max(0,y(0)-y(Math.max(v,0)))}" fill="${f}" opacity="${op}" rx="1.5"/>`;
+    s+=bar(-bw*1.5-1,rr[i],'#BFEAF2')+bar(-bw*.5,i<=aM?ag.a[i]:null,'#0891B2')+bar(bw*.5+1,ag.l[i],'#94A3B8');
+    s+=`<text x="${c}" y="${H-Bt+16}" text-anchor="middle" font-size="10" fill="${on?'#64748B':'#CBD5E1'}">${MON[i]}</text>`;
+    s+=`<rect x="${c-bw*2}" y="${Tp}" width="${bw*4}" height="${H-Tp-Bt}" fill="transparent" ${tp(h)}/>`;
+  }
+  if(!brandOn()){
+    s+=`<polyline fill="none" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="4 3" points="${ag.t.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    ag.t.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#EF4444"/>`})}
+  return s+'</svg>';
+}
+function refTab(rs){
+  const bo=brandOn(),ag=agg(rs);
+  document.getElementById('rChart').innerHTML=refChart(ag);
+  // sales person table: ACT'25 / ACT'26 / TARGET / %ACHV / RUNRATE / GAP  (GAP = target - run rate, as in the reference)
+  const rows=rs.map(r=>{const a25=sum(monthIdx.filter(mon).map(i=>r.a25[i]));return {n:r.nick,rg:r.region,a25,a26:r.act,tg:r.fy,ach:bo?null:pct(r.act,r.fy),rr:r.proj,gap:bo?null:r.fy-r.proj}});
+  const cols=[['n','Sales person','l'],['rg','Region','l'],['a25',"ACT'25"],['a26',"ACT'26"],['tg','Target'],['ach','%Achv'],['rr','Run rate'],['gap','Gap']];
+  if(rst.repSort){rows.sort((a,b)=>{const x=a[rst.repSort],y=b[rst.repSort];return (typeof x=='string'?x.localeCompare(y):(x??-1e18)-(y??-1e18))*rst.repDir})}
+  const T=k=>sum(rows.map(r=>r[k]||0)),gt={a25:T('a25'),a26:T('a26'),tg:T('tg'),rr:T('rr')};
+  const f=(k,v)=>v==null?'n/a':k=='ach'?v.toFixed(1)+'%':(k=='n'||k=='rg')?esc(v):fN(v);
+  document.getElementById('tblRep').innerHTML=`<thead><tr>${cols.map(([k,l,c])=>`<th class="${c||''}" onclick="repSort('${k}')">${l}${rst.repSort==k?(rst.repDir<0?' ▼':' ▲'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(([k,,c])=>`<td class="tnum ${c||''}">${f(k,r[k])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td class="l">Grand Total</td><td></td><td class="tnum">${fN(gt.a25)}</td><td class="tnum">${fN(gt.a26)}</td><td class="tnum">${bo?'n/a':fN(gt.tg)}</td><td class="tnum">${bo?'n/a':(gt.tg?(gt.a26/gt.tg*100).toFixed(1)+'%':'n/a')}</td><td class="tnum">${fN(gt.rr)}</td><td class="tnum">${bo?'n/a':fN(gt.tg-gt.rr)}</td></tr></tfoot>`;
+  rExport.rep=[cols.map(c=>c[1]),...rows.map(r=>cols.map(([k])=>r[k]==null?'':typeof r[k]=='number'?Math.round(r[k]*10)/10:r[k])),['Grand Total','',gt.a25,gt.a26,bo?'':gt.tg,'',gt.rr,bo?'':gt.tg-gt.rr]];
+  // shops table
+  const m={},codes=new Set(rs.map(r=>r.code));
+  codes.forEach(c=>(byCode[c]||[]).forEach(r=>{if(r.adj||!okRow(r)||!mon(r.m))return;if(r.y!=2025&&r.y!=2026)return;const nm=D.stores[r.s]||'(no store name)';const o=m[nm]=m[nm]||{n:nm,a25:0,a26:0,rp:{}};
+    if(r.y==2025)o.a25+=r.a;else o.a26+=r.a;o.rp[c]=(o.rp[c]||0)+Math.abs(r.a)}));
+  const nick=Object.fromEntries(D.targets.map(t=>[t.code,t.nick]));
+  const sh=Object.values(m).filter(o=>o.a25!=0||o.a26!=0).sort((a,b)=>b.a26-a.a26);
+  const s25=sum(sh.map(o=>o.a25)),s26=sum(sh.map(o=>o.a26));
+  const chg=(a,b)=>a>0?(b/a-1)*100:null,cc=v=>v==null?'#64748B':v>=0?'#10B981':'#EF4444',cf=v=>v==null?'new':(v>=0?'+':'')+v.toFixed(0)+'%';
+  document.getElementById('shopTitle').textContent=`Shops — ${rangeLbl(monthIdx.filter(mon))} (${sh.length.toLocaleString()} shops)`;
+  document.getElementById('tblShop').innerHTML=`<thead><tr><th class="l">#</th><th class="l">Shop name</th><th class="l">Sales rep</th><th>Sales '25</th><th>Sales '26</th><th>+/-</th></tr></thead><tbody>${sh.map((o,i)=>{const p=chg(o.a25,o.a26);return `<tr><td class="l">${i+1}</td><td class="l">${esc(o.n)}</td><td class="l">${Object.entries(o.rp).sort((x,y)=>y[1]-x[1]).map(e=>esc(nick[e[0]]||e[0])).join(', ')}</td><td class="tnum">${fN(o.a25)}</td><td class="tnum">${fN(o.a26)}</td><td class="tnum" style="color:${cc(p)}">${cf(p)}</td></tr>`}).join('')}</tbody><tfoot><tr><td></td><td class="l">Grand Total</td><td></td><td class="tnum">${fN(s25)}</td><td class="tnum">${fN(s26)}</td><td class="tnum" style="color:${cc(chg(s25,s26))}">${cf(chg(s25,s26))}</td></tr></tfoot>`;
+  rExport.shop=[['#','Shop name','Sales rep',"Sales '25","Sales '26",'+/- %'],...sh.map((o,i)=>{const p=chg(o.a25,o.a26);return [i+1,o.n,Object.entries(o.rp).sort((x,y)=>y[1]-x[1]).map(e=>nick[e[0]]||e[0]).join(', '),Math.round(o.a25),Math.round(o.a26),p==null?'new':Math.round(p)]}),['','Grand Total','',Math.round(s25),Math.round(s26),'']];
+}
+window.repSort=k=>{rst.repDir=rst.repSort==k&&rst.repDir==-1?1:-1;rst.repSort=k;render()};
+window.exportT=k=>{const csv='\ufeff'+rExport[k].map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(k=='rep'?'sales_person':'shops')+'_target_vs_actual.csv';a.click()};
+
 // ---------- render
 function render(){
   const rs=sellers().map(calc),o=tot(rs),ag=agg(rs);
@@ -469,7 +531,7 @@ function render(){
   document.getElementById('cumTog').style.display=pv?'none':'';
   document.getElementById('cumTog').innerHTML=[[false,'Monthly'],[true,'Cumulative']].map(([v,l])=>`<button class="${st.cum==v?'on':''}" onclick="st.cum=${v};render()">${l}</button>`).join('');
   document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
-  scorecard(rs);
+  refTab(rs);
   // brand tab
   const bd=brandData(rs);
   document.getElementById('bHint').textContent=`Same complete months (${rangeLbl(cmIdx())}) in 2026, 2025 and 2024, ${lbl}. Main % = 2026 vs 2025, small % = vs 2024.`;

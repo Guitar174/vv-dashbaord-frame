@@ -97,7 +97,7 @@ tr.detail-row table{font-size:11px}tr.detail-row th{background:#EFF6FF;cursor:de
 .rleg{justify-content:center;margin:2px 0 8px}.rleg i{border-radius:50%;width:12px;height:12px}
 table.rt{font-size:12px}table.rt th{font-size:10.5px;background:transparent;padding:6px 9px;border-bottom:1px solid var(--border)}table.rt td{padding:6px 9px}
 table.rt th.l,table.rt td.l{text-align:left}table.rt tfoot td{background:#F1F5F9;border-top:1px solid var(--border)}
-.rscroll{max-height:640px;overflow:auto}.rscroll td.l{white-space:normal}.rscroll td,.rscroll th{padding:6px 7px}.rscroll th{position:sticky;top:0;background:#fff;z-index:1}
+.rscroll{max-height:640px;overflow:auto}.rscroll td.l{white-space:normal}.rscroll td,.rscroll th{padding:6px 7px}.rscroll table.rt th{position:sticky;top:0;background:#fff;z-index:2;box-shadow:0 1px 0 var(--border)}
 .tw{overflow-x:auto}.tnum{font-variant-numeric:tabular-nums}
 .mb{display:inline-block;height:7px;border-radius:4px;vertical-align:middle;background:var(--border);width:70px;position:relative;overflow:hidden;margin-left:6px}.mb i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
 .ins{list-style:none}.ins li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light);font-size:13px;line-height:1.5}.ins li:last-child{border:0}
@@ -561,7 +561,7 @@ function soTab(){
   let L2=all.filter(r=>soSt.view=='all'||(soSt.view=='cancelled')==isCanc(r)).filter(r=>!q||(r[0]+' '+r[2]+' '+r[4]+' '+(nick[r[3]]||r[3])).toLowerCase().includes(q)).sort((a,b)=>b[1].localeCompare(a[1])||b[0].localeCompare(a[0]));
   const tot=L2.length;L2=L2.slice(0,500);
   document.getElementById('soListHint').textContent=`${fmtN(tot)} orders${tot>500?' — showing the latest 500 (use search or Export Excel for all)':''}. Sorted by document date, newest first.`;
-  document.getElementById('soTbl').innerHTML=`<thead><tr><th class="l">Order no.</th><th class="l">Date</th><th class="l">Customer</th><th class="l">Sales person</th><th class="l">Status</th><th>Value (ex-VAT)</th></tr></thead><tbody>${L2.map(r=>`<tr><td class="l">${esc(r[0])}</td><td class="l">${r[1]}</td><td class="l" style="white-space:normal">${esc(r[2])}</td><td class="l">${esc(nick[r[3]]||r[3]||'–')}</td><td class="l" style="white-space:normal;${isCanc(r)?'color:#EF4444':''}">${esc(r[4])}</td><td class="tnum">${fmtN(r[5])}</td></tr>`).join('')}</tbody>`;
+  document.getElementById('soTbl').innerHTML=`<thead><tr><th class="l">Order no.</th><th class="l">Date</th><th class="l">Customer</th><th class="l">Sales person</th><th class="l">Status</th><th>Value (ex-VAT)</th></tr></thead><tbody>${L2.map(r=>`<tr><td class="l">${esc(r[0])}</td><td class="l">${r[1]}</td><td class="l" style="white-space:normal">${esc(r[2])}</td><td class="l">${esc(nick[r[3]]||r[3]||'–')}</td><td class="l" style="white-space:normal;${isCanc(r)?'color:#EF4444':r[4]?'':'color:#94A3B8'}">${esc(r[4]||r[6])}</td><td class="tnum">${fmtN(r[5])}</td></tr>`).join('')}</tbody>`;
   rExport.so=[['Order no.','Date','Customer','Sales person','Status','Value (ex-VAT)'],...all.filter(r=>soSt.view=='all'||(soSt.view=='cancelled')==isCanc(r)).filter(r=>!q||(r[0]+' '+r[2]+' '+r[4]+' '+(nick[r[3]]||r[3])).toLowerCase().includes(q)).map(r=>[r[0],r[1],r[2],nick[r[3]]||r[3],r[4],r[5]])];
 }
 document.getElementById('soQ').addEventListener('input',e=>{soSt.q=e.target.value;soTab()});

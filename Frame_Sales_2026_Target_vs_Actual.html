@@ -284,33 +284,23 @@ function resetAll(){for(const k in F)F[k]=[];st.basis='todate';msels.forEach(m=>
 function basisSeg(){const el=document.getElementById('basisSeg');el.innerHTML=[['todate','To date'],['fy','Full year']].map(([v,l])=>`<button class="${st.basis==v?'on':''}" onclick="st.basis='${v}';basisSeg();render()">${l}</button>`).join('')}
 
 // ---------- charts
-const PCOL=['#06B6D4','#0F172A','#F59E0B','#10B981','#8B5CF6','#EF4444','#3B82F6','#EC4899','#84CC16','#F97316'];
-const pcol=code=>PCOL[D.targets.findIndex(t=>t.code==code)%PCOL.length];
-function monthChart(t,a,l,cum,showT,rrExtra,ppl){
-  const W=680,H=300,L=48,R=10,Tp=16,Bt=28;
-  const stacked=!!ppl&&ppl.length>1;
+function monthChart(t,a,l,cum,showT,rrExtra){
+  const W=680,H=290,L=48,R=10,Tp=12,Bt=28;
   const ser=x=>cum?x.map((_,i)=>sum(x.slice(0,i+1))):x;
   const T_=ser(t),A_=ser(a).map((v,i)=>i>aM?null:v),L_=ser(l);
-  const P_=stacked?ppl.map(p=>ser(p.a26)):[],PT_=stacked?ppl.map(p=>ser(p.target)):[];
-  const mx=Math.max(...(showT?T_:[0]),...A_.filter(v=>v!=null),...L_,(cum?0:rrExtra+a[aM]),1)*1.12;
+  const mx=Math.max(...(showT?T_:[0]),...A_.filter(v=>v!=null),...L_,(cum?0:rrExtra+a[aM]),1)*1.08;
   const x=i=>L+(W-L-R)*(i+.5)/12,y=v=>Tp+(H-Tp-Bt)*(1-v/mx);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
   for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#64748B">${fmtM(v)}</text>`}
   const bw=(W-L-R)/12*(showT?.34:.5);
   for(let i=0;i<12;i++){
     const on=mon(i),op=on?1:.3;
-    let h=`<b>${MON[i]} 2026</b>${on?'':' (filtered out)'}<br>${showT?`Target ${fmtM(t[i])}<br>`:''}Actual ${i>aM?'–':fmtM(a[i])}${i==aM?' (to '+aDay+' '+MON[aM]+')':''}${i==aM&&!cum?'<br>Run-rate '+fmtM(a[i]+rrExtra):''}<br>2025 ${fmtM(l[i])}${showT&&t[i]>0&&i<=aM?'<br>Achieved '+fp(pct(A_[i],T_[i])):''}`;
-    if(stacked&&i<=aM){h+='<hr style="border:0;border-top:1px solid #334155;margin:5px 0">';
-      h+=ppl.map((p,k)=>[p,P_[k][i],PT_[k][i]]).sort((u,v)=>v[1]-u[1]).map(([p,v,tv])=>`<span style="color:${pcol(p.code)}">■</span> ${esc(p.nick)} ${fmtM(v)}${showT&&tv>0?' · '+fp(pct(v,tv)):''}`).join('<br>')}
+    const h=`<b>${MON[i]} 2026</b>${on?'':' (filtered out)'}<br>${showT?`Target ${fmtM(t[i])}<br>`:''}Actual ${i>aM?'–':fmtM(a[i])}${i==aM?' (to '+aDay+' '+MON[aM]+')':''}${i==aM&&!cum?'<br>Run-rate '+fmtM(a[i]+rrExtra):''}<br>2025 ${fmtM(l[i])}${showT&&t[i]>0&&i<=aM?'<br>Achieved '+fp(pct(a[i],t[i])):''}`;
     if(showT)s+=`<rect x="${x(i)-bw-1}" y="${y(T_[i])}" width="${bw}" height="${Math.max(0,y(0)-y(T_[i]))}" fill="#CBD5E1" opacity="${op}" rx="2"/>`;
     const ax=showT?x(i)+1:x(i)-bw/2;
     if(A_[i]!=null){
-      const top=Math.max(A_[i],0);
-      if(i==aM&&!cum&&rrExtra>0)s+=`<rect x="${ax}" y="${y(top+rrExtra)}" width="${bw}" height="${y(top)-y(top+rrExtra)}" fill="rgba(6,182,212,.28)" stroke="#06B6D4" stroke-dasharray="3 2" rx="2" opacity="${op}"/>`;
-      if(stacked){let acc=0;ppl.forEach((p,k)=>{const v=Math.max(P_[k][i],0);if(v<=0)return;s+=`<rect x="${ax}" y="${y(acc+v)}" width="${bw}" height="${Math.max(0,y(acc)-y(acc+v))}" fill="${pcol(p.code)}" opacity="${op}"/>`;acc+=v})}
-      else s+=`<rect x="${ax}" y="${y(top)}" width="${bw}" height="${Math.abs(y(A_[i])-y(0))}" fill="${showT&&!cum&&T_[i]>0&&A_[i]>=T_[i]?'#10B981':'#06B6D4'}" opacity="${op}" rx="2"/>`;
-      if(showT&&T_[i]>0){const p=pct(A_[i],T_[i]);s+=`<text x="${ax+bw/2}" y="${y(top+(i==aM&&!cum?rrExtra:0))-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col(p)}" opacity="${op}">${p.toFixed(0)}%</text>`}
-    }
+      if(i==aM&&!cum&&rrExtra>0)s+=`<rect x="${ax}" y="${y(Math.max(A_[i],0)+rrExtra)}" width="${bw}" height="${y(Math.max(A_[i],0))-y(Math.max(A_[i],0)+rrExtra)}" fill="rgba(6,182,212,.28)" stroke="#06B6D4" stroke-dasharray="3 2" rx="2" opacity="${op}"/>`;
+      s+=`<rect x="${ax}" y="${y(Math.max(A_[i],0))}" width="${bw}" height="${Math.abs(y(A_[i])-y(0))}" fill="${showT&&!cum&&T_[i]>0&&A_[i]>=T_[i]?'#10B981':'#06B6D4'}" opacity="${op}" rx="2"/>`}
     s+=`<text x="${x(i)}" y="${H-9}" text-anchor="middle" font-size="11" fill="${on?'#64748B':'#CBD5E1'}">${MON[i]}</text>`;
     s+=`<rect x="${x(i)-bw-4}" y="${Tp}" width="${2*bw+8}" height="${H-Tp-Bt}" fill="transparent" ${tp(h)}/>`;
   }
@@ -472,12 +462,11 @@ function render(){
   const pv=st.view=='person';
   document.getElementById('viewTog').innerHTML=[['total','By month'],['person','By sales person']].map(([v,l])=>`<button class="${st.view==v?'on':''}" onclick="st.view='${v}';render()">${l}</button>`).join('');
   document.getElementById('mTitle').textContent=pv?'By sales person: target vs actual — '+(F.month.length?rangeLbl(F.month):'all months'):'Monthly: target vs actual — '+lbl;
-  document.getElementById('mHint').textContent=pv?'Grey = target ('+(st.basis=='fy'?'selected months':'to date')+'), solid = actual. Green ≥ 100%, amber 90–100%, red < 90%. Hover for gap and run-rate. Follows the sidebar filters.':'Each month\'s actual bar is stacked by sales person; % above = achievement vs target. Translucent bar on the last month = run-rate to month end. Hover for each person\'s amount.';
-  const lg=document.getElementById('mLegend');lg.style.display=pv?'none':'';
-  lg.innerHTML=`<span><i style="background:var(--tgt)"></i>Target 2026</span>${rs.length>1?rs.map(r=>`<span><i style="background:${pcol(r.code)}"></i>${esc(r.nick)}</span>`).join(''):'<span><i style="background:var(--accent)"></i>Actual 2026</span>'}<span><i style="background:rgba(6,182,212,.28)"></i>Run-rate (projected)</span><span><i style="background:var(--ly)"></i>Actual 2025</span>`;
+  document.getElementById('mHint').textContent=pv?'Grey = target ('+(st.basis=='fy'?'selected months':'to date')+'), solid = actual. Green ≥ 100%, amber 90–100%, red < 90%. Hover for gap and run-rate. Follows the sidebar filters.':'Translucent bar on the last month = run-rate projection to month end. Hover for values.';
+  document.getElementById('mLegend').style.display=pv?'none':'';
   document.getElementById('cumTog').style.display=pv?'none':'';
   document.getElementById('cumTog').innerHTML=[[false,'Monthly'],[true,'Cumulative']].map(([v,l])=>`<button class="${st.cum==v?'on':''}" onclick="st.cum=${v};render()">${l}</button>`).join('');
-  document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0,rs);
+  document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
   scorecard(rs);
   // brand tab
   const bd=brandData(rs);

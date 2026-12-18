@@ -137,18 +137,14 @@ svg text{font-family:inherit}
 <section class="tabcontent active" id="t1">
   <div id="banner"></div>
   <div class="cards" id="kpis"></div>
-  <div class="grid2">
+  <div>
     <div class="panel">
       <div class="row"><div><h4 id="mTitle">Monthly: target vs actual</h4><div class="hint">Translucent bar on the last month = run-rate projection to month end. Hover for values.</div></div>
         <span class="tog" id="cumTog"></span></div>
       <div class="legend"><span><i style="background:var(--tgt)"></i>Target 2026</span><span><i style="background:var(--accent)"></i>Actual 2026</span><span><i style="background:rgba(6,182,212,.28)"></i>Run-rate (projected)</span><span><i style="background:var(--ly)"></i>Actual 2025</span></div>
       <div id="cMonth"></div>
     </div>
-    <div class="panel"><h4>Insights</h4><div class="hint">Generated from the data under the current filters.</div><ul class="ins" id="insights"></ul></div>
-  </div>
-  <div class="grid2b">
-    <div class="panel"><h4 id="aTitle">Achievement by sales person</h4><div class="hint" id="aHint"></div><div id="cAch"></div></div>
-    <div class="panel"><h4>Quarterly achievement</h4><div class="hint">Actual ÷ target per quarter (selected months only).</div><div id="cQ"></div></div>
+
   </div>
   <div class="grid2b">
     <div class="panel"><h4>By brand — top 12</h4><div class="hint" id="ovBH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span></div><div id="cOvBrand"></div></div>
@@ -435,9 +431,6 @@ function render(){
   document.getElementById('activeChips').innerHTML=ch.map(c=>`<span class="chipx">${esc(c)}</span>`).join('');
   // banner
   const bn=[];
-  const q4=[9,10].filter(i=>i<aM&&mon(i));
-  if(q4.length){const c=sum(q4.map(i=>ag.a[i])),p=sum(q4.map(i=>ag.l[i]));if(p>0&&c/p<.6)bn.push(`<div class="banner info"><b>Q4 slowdown:</b> ${rangeLbl(q4)} 2026 actual is ${fp(c/p*100)} of the same months in 2025 (${fmtM(c)} vs ${fmtM(p)}).${(()=>{if(brandOn())return '';const pre=monthIdx.filter(i=>i<9&&mon(i)),post=monthIdx.filter(i=>i>=9&&i<=aM&&mon(i));const pt=sum(pre.map(i=>ag.t[i])),pa=sum(pre.map(i=>ag.a[i])),qt=sum(post.map(i=>i<aM?ag.t[i]:ag.t[i]*frac)),qa=sum(post.map(i=>ag.a[i]));return pt>0&&qt>0?` Against target: Jan–Sep ${fp(pct(pa,pt))}, Oct to date ${fp(pct(qa,qt))}.`:''})()}</div>`)}
-  if(!brandOn()&&D.adj&&D.adj.some(j=>F.rep.length==0?true:F.rep.includes(j.code)))bn.push(`<div class="banner info"><b>Adjustments applied:</b> ${D.adj.map(j=>`${esc(T[j.code].nick)} (${j.code}) −${fmtN(j.amt)} from ${MON[j.frm]} 26`).join('; ')}. Nothing is added back to another month, so actual to date is lower by ${fmtN(D.adj.filter(j=>!F.rep.length||F.rep.includes(j.code)).reduce((s,j)=>s+j.amt,0))}. Brand and customer views are unadjusted.</div>`);
   if(brandOn())bn.push(`<div class="banner info">A Brand/Shop filter is active. Targets are not set by brand or shop, so achievement and gap show "n/a".</div>`);
   document.getElementById('banner').innerHTML=bn.join('');
   // KPIs
@@ -452,11 +445,6 @@ function render(){
   document.getElementById('mTitle').textContent='Monthly: target vs actual — '+lbl;
   document.getElementById('cumTog').innerHTML=[[false,'Monthly'],[true,'Cumulative']].map(([v,l])=>`<button class="${st.cum==v?'on':''}" onclick="st.cum=${v};render()">${l}</button>`).join('');
   document.getElementById('cMonth').innerHTML=monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
-  document.getElementById('cQ').innerHTML=qChart(ag.t,ag.a);
-  document.getElementById('aTitle').textContent=brandOn()?'Actual by sales person':'Achievement by sales person';
-  document.getElementById('aHint').textContent=brandOn()?'Actual sales for the selected brand(s)/shop(s).':'Actual ÷ '+(st.basis=='fy'?'full target':'target to date')+'. Green ≥ 100%, amber 90–100%, red < 90%.';
-  document.getElementById('cAch').innerHTML=achChart(rs);
-  insights(rs,o,ag);
   scorecard(rs);
   // brand tab
   const bd=brandData(rs);

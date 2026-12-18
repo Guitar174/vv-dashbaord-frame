@@ -147,8 +147,8 @@ svg text{font-family:inherit}
 
   </div>
   <div class="grid2b">
-    <div class="panel"><h4>By brand — top 12</h4><div class="hint" id="ovBH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span><span><i style="background:#94A3B8"></i>2024</span></div><div id="cOvBrand"></div></div>
-    <div class="panel"><h4>By shop name — top 12</h4><div class="hint" id="ovSH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span><span><i style="background:#94A3B8"></i>2024</span></div><div id="cOvShop"></div></div>
+    <div class="panel"><h4>By brand — top 20</h4><div class="hint" id="ovBH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span><span><i style="background:#94A3B8"></i>2024</span></div><div id="cOvBrand"></div></div>
+    <div class="panel"><h4>By shop name — top 20</h4><div class="hint" id="ovSH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span><span><i style="background:#94A3B8"></i>2024</span></div><div id="cOvShop"></div></div>
   </div>
 </section>
 
@@ -347,8 +347,8 @@ function personChart(rs){
     s+=`<rect x="0" y="${y-4}" width="${W}" height="${rh}" fill="transparent" ${tp(h)}/>`});
   return s+'</svg>';
 }
-function brandChart(rows){
-  rows=rows.slice(0,12);if(!rows.length)return '<div class="note">No data.</div>';
+function brandChart(rows,n=12){
+  rows=rows.slice(0,n);if(!rows.length)return '<div class="note">No data.</div>';
   const mx=Math.max(...rows.flatMap(r=>[r.c,r.p,r.q||0]),1),W=640,rh=40,H=rows.length*rh+8,L=122,R=84;
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
   rows.forEach((r,i)=>{const y=4+i*rh,w=v=>Math.max(0,(W-L-R)*v/mx),g=r.p>0?(r.c/r.p-1)*100:null,g4=(r.q||0)>0?(r.c/r.q-1)*100:null;
@@ -472,7 +472,7 @@ function render(){
   const bd=brandData(rs);
   document.getElementById('bHint').textContent=`Same complete months (${rangeLbl(cmIdx())}) in 2026, 2025 and 2024, ${lbl}. Main % = 2026 vs 2025, small % = vs 2024.`;
   document.getElementById('cBrand').innerHTML=brandChart([...bd].sort((a,b)=>b.c-a.c));
-  document.getElementById('cOvBrand').innerHTML=brandChart([...bd].sort((a,b)=>b.c-a.c));
+  document.getElementById('cOvBrand').innerHTML=brandChart([...bd].sort((a,b)=>b.c-a.c),20);
   document.getElementById('ovBH').textContent=`Same complete months (${rangeLbl(cmIdx())}) in 2026, 2025 and 2024. Main % = 2026 vs 2025, small % = vs 2024. Hover for values.`;
   const top=bd.slice(0,8).map(b=>b.b),mat=top.map(b=>bd.find(x=>x.b==b).mon);
   const oth=Array(12).fill(0);bd.slice(8).forEach(b=>b.mon.forEach((v,i)=>oth[i]+=v));
@@ -484,7 +484,7 @@ function render(){
   // customers
   const cu=custData(rs),act=cu.filter(c=>c.tot>0).sort((a,b)=>b.tot-a.tot),ctot=sum(act.map(c=>c.tot));
   const named=act.filter(c=>c.n!='(no store name)');
-  document.getElementById('cOvShop').innerHTML=brandChart(cu.filter(c=>c.c>0||c.p>0||c.q>0).sort((a,b)=>b.c-a.c).map(c=>({b:c.n,c:c.c,p:c.p,q:c.q})));
+  document.getElementById('cOvShop').innerHTML=brandChart(cu.filter(c=>c.c>0||c.p>0||c.q>0).sort((a,b)=>b.c-a.c).map(c=>({b:c.n,c:c.c,p:c.p,q:c.q})),20);
   document.getElementById('ovSH').textContent=`Same complete months (${rangeLbl(cmIdx())}) in 2026, 2025 and 2024. Main % = 2026 vs 2025, small % = vs 2024. Hover for the full name.`;
   document.getElementById('custKpis').innerHTML=`<div class="card"><div class="label">Active stores</div><div class="value">${act.length.toLocaleString()}</div><div class="sub">with 2026 sales in selection</div></div>
    <div class="card"><div class="label">Top 10 share</div><div class="value">${fp(ctot>0?sum(act.slice(0,10).map(c=>c.tot))/ctot*100:null)}</div><div class="sub">of 2026 sales</div></div>

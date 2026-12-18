@@ -139,9 +139,9 @@ svg text{font-family:inherit}
   <div class="cards" id="kpis"></div>
   <div>
     <div class="panel">
-      <div class="row"><div><h4 id="mTitle">Monthly: target vs actual</h4><div class="hint">Translucent bar on the last month = run-rate projection to month end. Hover for values.</div></div>
-        <span class="tog" id="cumTog"></span></div>
-      <div class="legend"><span><i style="background:var(--tgt)"></i>Target 2026</span><span><i style="background:var(--accent)"></i>Actual 2026</span><span><i style="background:rgba(6,182,212,.28)"></i>Run-rate (projected)</span><span><i style="background:var(--ly)"></i>Actual 2025</span></div>
+      <div class="row"><div><h4 id="mTitle">Monthly: target vs actual</h4><div class="hint" id="mHint">Translucent bar on the last month = run-rate projection to month end. Hover for values.</div></div>
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="tog" id="viewTog"></span><span class="tog" id="cumTog"></span></span></div>
+      <div class="legend" id="mLegend"><span><i style="background:var(--tgt)"></i>Target 2026</span><span><i style="background:var(--accent)"></i>Actual 2026</span><span><i style="background:rgba(6,182,212,.28)"></i>Run-rate (projected)</span><span><i style="background:var(--ly)"></i>Actual 2025</span></div>
       <div id="cMonth"></div>
     </div>
 
@@ -223,7 +223,7 @@ D.act.forEach(([y,c,m,b,si,a,q])=>{(byCode[c]=byCode[c]||[]).push({y,c,m,b,s:si,
 (D.adj||[]).forEach(j=>{(byCode[j.code]=byCode[j.code]||[]).push({y:2026,c:j.code,m:j.frm,b:'(adjustment)',s:0,a:-j.amt,adj:1})});
 const allBrands=(()=>{const m={};D.targets.forEach(t=>(byCode[t.code]||[]).forEach(r=>{if(r.y==2026&&!r.adj)m[r.b]=(m[r.b]||0)+r.a}));return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(x=>x[0])})();
 const F={rep:[],group:[],region:[],month:[],brand:[],shop:[]};
-const st={basis:'todate',cum:false,sort:'ach',dir:-1,exp:new Set()};
+const st={view:'total',basis:'todate',cum:false,sort:'ach',dir:-1,exp:new Set()};
 const mon=i=>!F.month.length||F.month.includes(i);
 const brandOn=()=>F.brand.length>0||F.shop.length>0;
 const okRow=r=>(!F.brand.length||F.brand.includes(r.b))&&(!F.shop.length||F.shop.includes(r.s));
@@ -329,6 +329,22 @@ function qChart(t,a){
     const p=brandOn()||!idx.length?null:pct(aa,tt),bw=(W-10)/4,x=5+k*bw,c=col(p);
     s+=`<text x="${x+8}" y="14" font-size="12" fill="#64748B">Q${k+1}${k*3+2>=aM&&k*3<=aM?' (partial)':''}</text><rect x="${x+8}" y="22" width="${bw-20}" height="10" fill="#E2E8F0" rx="5"/><rect x="${x+8}" y="22" width="${p==null?0:Math.min(1,aa/(tt||1))*(bw-20)}" height="10" fill="${c}" rx="5"/>`;
     s+=`<text x="${x+8}" y="62" font-size="22" font-weight="800" fill="${c}">${p==null?'n/a':p.toFixed(1)+'%'}</text><text x="${x+8}" y="80" font-size="11" fill="#64748B">${fmtM(aa)}${brandOn()||!idx.length?'':' of '+fmtM(tt)}</text>`}
+  return s+'</svg>';
+}
+function personChart(rs){
+  if(!rs.length)return '<div class="note">No sales people in the current filter.</div>';
+  const bo=brandOn(),rows=[...rs].sort((p,q)=>q.act-p.act);
+  const mxv=Math.max(...rows.flatMap(r=>[r.act,bo?0:r.ref]),1)*1.04,W=680,rh=46,L=96,R=118,H=rows.length*rh+10;const X=v=>L+(W-L-R)*Math.max(v,0)/mxv;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  [0,.25,.5,.75,1].forEach(k=>{const v=mxv*k;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H-8}" stroke="#E2E8F0"/>`});
+  rows.forEach((r,i)=>{const y=6+i*rh,c=bo?'#06B6D4':col(r.ach);
+    const h=`<b>${esc(r.nick)}</b> (${r.code} · ${r.group})<br>Actual ${fmtM(r.act)}<br>${bo?'Target n/a (brand/shop filter)':'Target '+fmtM(r.ref)+(st.basis=='fy'?' (selected months)':' (to date)')+'<br>Achieved '+fp(r.ach)+'<br>Gap '+(r.gap>=0?'+':'')+fmtM(r.gap)}<br>Run-rate FY ${fmtM(r.proj)}`;
+    s+=`<text x="${L-8}" y="${y+20}" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A">${esc(r.nick)}</text>`;
+    if(!bo)s+=`<rect x="${L}" y="${y+2}" width="${Math.max(2,X(r.ref)-L)}" height="12" fill="#CBD5E1" rx="3"/>`;
+    s+=`<rect x="${L}" y="${y+(bo?8:18)}" width="${Math.max(2,X(r.act)-L)}" height="16" fill="${c}" rx="3"/>`;
+    s+=`<text x="${Math.max(X(r.act),X(bo?0:r.ref))+8}" y="${y+(bo?20:30)}" font-size="12" font-weight="700" fill="#0F172A">${fmtM(r.act)}${bo?'':' · '+fp(r.ach)}</text>`;
+    if(!bo)s+=`<text x="${Math.max(X(r.act),X(r.ref))+8}" y="${y+12}" font-size="10.5" fill="#64748B">target ${fmtM(r.ref)}</text>`;
+    s+=`<rect x="0" y="${y-4}" width="${W}" height="${rh}" fill="transparent" ${tp(h)}/>`});
   return s+'</svg>';
 }
 function brandChart(rows){
@@ -442,9 +458,14 @@ function render(){
    <div class="card"><div class="label">Run-rate projection</div><div class="value">${fmtM(o.proj)}</div><div class="sub">${brandOn()?'':fp(o.projPct)+' of target · '}${mon(aM)?MON[aM]+' projected from '+aDay+' of '+dim+' days':MON[aM]+' not selected'}</div></div>
    <div class="card"><div class="label">Still needed for target</div><div class="value">${brandOn()?'n/a':fmtM(Math.max(0,o.fy-o.act))}</div><div class="sub">${brandOn()?'':o.act>=o.fy?'Target reached':(mon(aM)?MON[aM]+' target '+fmtM(ag.t[aM]):'')}</div></div>
    <div class="card"><div class="label">vs same period 2025</div><div class="value" style="color:${(o.yoy??0)>=0?'#10B981':'#EF4444'}">${sgn(o.yoy)}</div><div class="sub">${rangeLbl(cmIdx())}: ${fmtM(o.cur)} vs ${fmtM(o.prev)}</div></div>`;
-  document.getElementById('mTitle').textContent='Monthly: target vs actual — '+lbl;
+  const pv=st.view=='person';
+  document.getElementById('viewTog').innerHTML=[['total','By month'],['person','By sales person']].map(([v,l])=>`<button class="${st.view==v?'on':''}" onclick="st.view='${v}';render()">${l}</button>`).join('');
+  document.getElementById('mTitle').textContent=pv?'By sales person: target vs actual — '+(F.month.length?rangeLbl(F.month):'all months'):'Monthly: target vs actual — '+lbl;
+  document.getElementById('mHint').textContent=pv?'Grey = target ('+(st.basis=='fy'?'selected months':'to date')+'), solid = actual. Green ≥ 100%, amber 90–100%, red < 90%. Hover for gap and run-rate. Follows the sidebar filters.':'Translucent bar on the last month = run-rate projection to month end. Hover for values.';
+  document.getElementById('mLegend').style.display=pv?'none':'';
+  document.getElementById('cumTog').style.display=pv?'none':'';
   document.getElementById('cumTog').innerHTML=[[false,'Monthly'],[true,'Cumulative']].map(([v,l])=>`<button class="${st.cum==v?'on':''}" onclick="st.cum=${v};render()">${l}</button>`).join('');
-  document.getElementById('cMonth').innerHTML=monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
+  document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
   scorecard(rs);
   // brand tab
   const bd=brandData(rs);

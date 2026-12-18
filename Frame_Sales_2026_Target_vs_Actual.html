@@ -71,7 +71,7 @@ h3.section-title:first-child{margin-top:0}
 .card .sub{font-size:11.5px;color:var(--text-muted);margin-top:6px}
 .badge{display:inline-flex;align-items:center;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .badge.green{background:var(--green-bg);color:var(--green)}.badge.yellow{background:var(--yellow-bg);color:#B45309}.badge.red{background:var(--red-bg);color:var(--red)}.badge.grey{background:var(--surface-hover);color:var(--text-secondary)}
-.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:1100px){.grid2,.grid2b{grid-template-columns:1fr}}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px}
 .panel h4{font-size:14px;font-weight:600;margin-bottom:4px}
@@ -115,6 +115,7 @@ svg text{font-family:inherit}
     <div class="filter-group"><label>Region</label><div class="msel" id="ms-region"></div></div>
     <div class="filter-group"><label>Month</label><div class="msel" id="ms-month"></div></div>
     <div class="filter-group"><label>Brand</label><div class="msel" id="ms-brand"></div></div>
+    <div class="filter-group"><label>Shop name</label><div class="msel" id="ms-shop"></div></div>
     <div class="filter-group"><label>Compare against</label><div class="seg" id="basisSeg"></div></div>
     <button class="reset" onclick="resetAll()">Reset all filters</button>
   </div>
@@ -148,6 +149,10 @@ svg text{font-family:inherit}
   <div class="grid2b">
     <div class="panel"><h4 id="aTitle">Achievement by sales person</h4><div class="hint" id="aHint"></div><div id="cAch"></div></div>
     <div class="panel"><h4>Quarterly achievement</h4><div class="hint">Actual ÷ target per quarter (selected months only).</div><div id="cQ"></div></div>
+  </div>
+  <div class="grid2b">
+    <div class="panel"><h4>By brand — top 12</h4><div class="hint" id="ovBH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span></div><div id="cOvBrand"></div></div>
+    <div class="panel"><h4>By shop name — top 12</h4><div class="hint" id="ovSH"></div><div class="legend"><span><i style="background:#06B6D4"></i>2026</span><span><i style="background:#F59E0B"></i>2025</span></div><div id="cOvShop"></div></div>
   </div>
 </section>
 
@@ -195,7 +200,7 @@ svg text{font-family:inherit}
     <li><b>Adjustments:</b> per the notes in the sales-target sheet, B0226 22,968.00 and C0233 103,457.93 are subtracted from Dec 2026 actual (nothing is added to another month). They apply to the Overview, Scorecard and Target charts; Brand and Customer tabs use the raw Export. B0226's Dec 2026 actual to date (22,405) is slightly smaller than its adjustment, so it shows about −563.</li>
     <li><b>Target to date</b> = complete months in full plus the current month prorated by days elapsed. <b>Run-rate</b> = current-month actual ÷ days elapsed × days in month.</li>
     <li><b>vs 2025</b> compares complete months only (the current month is partial), for the same sales people and months.</li>
-    <li>The Brand and customer filters change actuals only. Targets are not set by brand or customer, so achievement is shown as "n/a" while a Brand filter is active.</li>
+    <li>The Brand and Shop filters change actuals only. Targets are not set by brand or shop, so achievement is shown as "n/a" while either filter is active. The Dec'26 adjustments are left out in that case.</li>
   </ul></div>
 </section>
 </div></div>
@@ -221,10 +226,13 @@ const byCode={};
 D.act.forEach(([y,c,m,b,si,a,q])=>{(byCode[c]=byCode[c]||[]).push({y,c,m,b,s:si,a})});
 (D.adj||[]).forEach(j=>{(byCode[j.code]=byCode[j.code]||[]).push({y:2026,c:j.code,m:j.frm,b:'(adjustment)',s:0,a:-j.amt,adj:1})});
 const allBrands=(()=>{const m={};D.targets.forEach(t=>(byCode[t.code]||[]).forEach(r=>{if(r.y==2026&&!r.adj)m[r.b]=(m[r.b]||0)+r.a}));return Object.entries(m).sort((x,y)=>y[1]-x[1]).map(x=>x[0])})();
-const F={rep:[],group:[],region:[],month:[],brand:[]};
+const F={rep:[],group:[],region:[],month:[],brand:[],shop:[]};
 const st={basis:'todate',cum:false,sort:'ach',dir:-1,exp:new Set()};
 const mon=i=>!F.month.length||F.month.includes(i);
-const brandOn=()=>F.brand.length>0;
+const brandOn=()=>F.brand.length>0||F.shop.length>0;
+const okRow=r=>(!F.brand.length||F.brand.includes(r.b))&&(!F.shop.length||F.shop.includes(r.s));
+const okArr=(b,si)=>(!F.brand.length||F.brand.includes(b))&&(!F.shop.length||F.shop.includes(si));
+const shopOpts=(()=>{const m={};D.targets.forEach(t=>(byCode[t.code]||[]).forEach(r=>{if(r.adj)return;m[r.s]=(m[r.s]||0)+Math.abs(r.a)}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([i,v])=>({v:+i,l:D.stores[i]||'(no store name)',s:fmtM(v)}))})();
 const monthIdx=[...Array(12).keys()];
 const cmIdx=()=>monthIdx.filter(i=>mon(i)&&i<aM);
 const rangeLbl=a=>{if(!a.length)return '–';const s=[...a].sort((x,y)=>x-y);let ok=true;for(let i=1;i<s.length;i++)if(s[i]!=s[i-1]+1)ok=false;return ok&&s.length>1?MON[s[0]]+'–'+MON[s[s.length-1]]:s.map(i=>MON[i]).join(', ')};
@@ -232,7 +240,7 @@ const rangeLbl=a=>{if(!a.length)return '–';const s=[...a].sort((x,y)=>x-y);let
 function sellers(){return D.targets.filter(t=>(!F.group.length||F.group.includes(t.group))&&(!F.region.length||F.region.includes(t.region))&&(!F.rep.length||F.rep.includes(t.code)))}
 function calc(t){
   const a26=Array(12).fill(0),a25=Array(12).fill(0);
-  (byCode[t.code]||[]).forEach(r=>{if(r.adj){if(brandOn())return}else if(brandOn()&&!F.brand.includes(r.b))return;(r.y==2026?a26:a25)[r.m]+=r.a});
+  (byCode[t.code]||[]).forEach(r=>{if(r.adj){if(brandOn())return}else if(!okRow(r))return;(r.y==2026?a26:a25)[r.m]+=r.a});
   const tg=t.target;let fy=0,td=0,act=0;
   monthIdx.forEach(i=>{if(!mon(i))return;fy+=tg[i];td+=i<aM?tg[i]:i==aM?tg[i]*frac:0;act+=a26[i]});
   const cm=cmIdx();const cur=sum(cm.map(i=>a26[i])),prev=sum(cm.map(i=>a25[i]));
@@ -377,13 +385,13 @@ window.toggleExp=c=>{st.exp.has(c)?st.exp.delete(c):st.exp.add(c);render()};
 
 function brandData(rs){
   const m={},cm=cmIdx(),codes=new Set(rs.map(r=>r.code));
-  codes.forEach(c=>(byCode[c]||[]).forEach(r=>{if(r.adj||(brandOn()&&!F.brand.includes(r.b)))return;const o=m[r.b]=m[r.b]||{b:r.b,tot:0,c:0,p:0,mon:Array(12).fill(0)};
+  codes.forEach(c=>(byCode[c]||[]).forEach(r=>{if(r.adj||!okRow(r))return;const o=m[r.b]=m[r.b]||{b:r.b,tot:0,c:0,p:0,mon:Array(12).fill(0)};
     if(r.y==2026){if(mon(r.m)){o.tot+=r.a}o.mon[r.m]+=r.a;if(cm.includes(r.m))o.c+=r.a}else if(cm.includes(r.m))o.p+=r.a}));
   return Object.values(m).sort((x,y)=>y.tot-x.tot);
 }
 function custData(rs){
   const m={},cm=cmIdx(),codes=new Set(rs.map(r=>r.code));
-  codes.forEach(c=>(byCode[c]||[]).forEach(r=>{if(r.adj||(brandOn()&&!F.brand.includes(r.b)))return;const nm=D.stores[r.s]||'(no store name)';const o=m[nm]=m[nm]||{n:nm,tot:0,c:0,p:0,reps:new Set()};
+  codes.forEach(c=>(byCode[c]||[]).forEach(r=>{if(r.adj||!okRow(r))return;const nm=D.stores[r.s]||'(no store name)';const o=m[nm]=m[nm]||{n:nm,tot:0,c:0,p:0,reps:new Set()};
     if(r.y==2026){if(mon(r.m))o.tot+=r.a;if(cm.includes(r.m))o.c+=r.a;o.reps.add(c)}else if(cm.includes(r.m))o.p+=r.a}));
   return Object.values(m);
 }
@@ -405,7 +413,7 @@ function insights(rs,o,ag){
     const done=monthIdx.filter(i=>i<aM&&mon(i)&&ag.t[i]>0),below=done.filter(i=>ag.a[i]<ag.t[i]),mp=done.map(i=>[i,ag.a[i]/ag.t[i]]).sort((a,b)=>a[1]-b[1]);
     if(mp.length)add(below.length>done.length/2?'risk':'info','Months',`Target missed in <b>${below.length} of ${done.length}</b> complete months. Weakest ${MON[mp[0][0]]} (${fp(mp[0][1]*100)}), strongest ${MON[mp[mp.length-1][0]]} (${fp(mp[mp.length-1][1]*100)}).`);
     if(mon(aM)&&o.fy>o.act){const need=o.fy-o.act;add(need>ag.t[aM]*1.5?'risk':'watch','Year-end',`${fmtM(need)} more is needed to reach the full-year target; the ${MON[aM]} target is ${fmtM(ag.t[aM])}. Run-rate projects ${fmtM(o.proj)} (${fp(o.projPct)} of target).`)}
-  }else add('info','Brand view',`Targets are not set by brand, so achievement is hidden. Showing actual sales for ${F.brand.length==1?esc(F.brand[0]):F.brand.length+' brands'} only.`);
+  }else add('info','Filtered view',`Targets are not set by brand or shop, so achievement is hidden. Showing actual sales for ${[F.brand.length?(F.brand.length==1?esc(F.brand[0]):F.brand.length+' brands'):'',F.shop.length?(F.shop.length==1?esc(D.stores[F.shop[0]]||'(no store name)'):F.shop.length+' shops'):''].filter(Boolean).join(' · ')} only.`);
   add(o.yoy==null||o.yoy>=0?'good':'risk','Year on year',`${rangeLbl(cmIdx())}: ${fmtM(o.cur)} vs ${fmtM(o.prev)} in 2025 (${sgn(o.yoy)}).`);
   const bs=brandData(rs).filter(b=>b.c+b.p>1e6),up=[...bs].filter(b=>b.c>b.p).sort((a,b)=>(b.c-b.p)-(a.c-a.p)),dn=[...bs].filter(b=>b.c<b.p).sort((a,b)=>(a.c-a.p)-(b.c-b.p));
   if(up.length)add('good','Brand growth',`Biggest gains vs 2025: ${up.slice(0,3).map(b=>`<b>${esc(b.b)}</b> (+${fmtM(b.c-b.p)})`).join(', ')}.`);
@@ -423,21 +431,21 @@ function render(){
   const lbl=rs.length==1?esc(rs[0].nick):rs.length==D.targets.length?'All sales people':rs.length+' sales people';
   document.getElementById('genInfo').textContent='Data to '+asof.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   document.getElementById('sub').textContent=`Frames · ex-VAT · net of credit notes · ${D.targets.length} sales people with targets · source: Stock Card_20261218 (Export) and Target sheet`;
-  const ch=[];if(F.rep.length)ch.push(F.rep.length+' sales people');if(F.group.length)ch.push(F.group.join(' + '));if(F.region.length)ch.push(F.region.join(' + '));if(F.month.length)ch.push('Months: '+rangeLbl(F.month));if(F.brand.length)ch.push('Brand: '+(F.brand.length==1?F.brand[0]:F.brand.length+' brands'));
+  const ch=[];if(F.rep.length)ch.push(F.rep.length+' sales people');if(F.group.length)ch.push(F.group.join(' + '));if(F.region.length)ch.push(F.region.join(' + '));if(F.month.length)ch.push('Months: '+rangeLbl(F.month));if(F.brand.length)ch.push('Brand: '+(F.brand.length==1?F.brand[0]:F.brand.length+' brands'));if(F.shop.length)ch.push('Shop: '+(F.shop.length==1?(D.stores[F.shop[0]]||'(no store name)'):F.shop.length+' shops'));
   document.getElementById('activeChips').innerHTML=ch.map(c=>`<span class="chipx">${esc(c)}</span>`).join('');
   // banner
   const bn=[];
   const q4=[9,10].filter(i=>i<aM&&mon(i));
   if(q4.length){const c=sum(q4.map(i=>ag.a[i])),p=sum(q4.map(i=>ag.l[i]));if(p>0&&c/p<.6)bn.push(`<div class="banner info"><b>Q4 slowdown:</b> ${rangeLbl(q4)} 2026 actual is ${fp(c/p*100)} of the same months in 2025 (${fmtM(c)} vs ${fmtM(p)}).${(()=>{if(brandOn())return '';const pre=monthIdx.filter(i=>i<9&&mon(i)),post=monthIdx.filter(i=>i>=9&&i<=aM&&mon(i));const pt=sum(pre.map(i=>ag.t[i])),pa=sum(pre.map(i=>ag.a[i])),qt=sum(post.map(i=>i<aM?ag.t[i]:ag.t[i]*frac)),qa=sum(post.map(i=>ag.a[i]));return pt>0&&qt>0?` Against target: Jan–Sep ${fp(pct(pa,pt))}, Oct to date ${fp(pct(qa,qt))}.`:''})()}</div>`)}
   if(!brandOn()&&D.adj&&D.adj.some(j=>F.rep.length==0?true:F.rep.includes(j.code)))bn.push(`<div class="banner info"><b>Adjustments applied:</b> ${D.adj.map(j=>`${esc(T[j.code].nick)} (${j.code}) −${fmtN(j.amt)} from ${MON[j.frm]} 26`).join('; ')}. Nothing is added back to another month, so actual to date is lower by ${fmtN(D.adj.filter(j=>!F.rep.length||F.rep.includes(j.code)).reduce((s,j)=>s+j.amt,0))}. Brand and customer views are unadjusted.</div>`);
-  if(brandOn())bn.push(`<div class="banner info">A Brand filter is active. Targets are not set by brand, so achievement and gap show "n/a".</div>`);
+  if(brandOn())bn.push(`<div class="banner info">A Brand/Shop filter is active. Targets are not set by brand or shop, so achievement and gap show "n/a".</div>`);
   document.getElementById('banner').innerHTML=bn.join('');
   // KPIs
   const per=F.month.length?'selected months':'full year';
   document.getElementById('kpis').innerHTML=`
    <div class="card"><div class="label">Target (${per})</div><div class="value">${fmtM(o.fy)}</div><div class="sub">${lbl}</div></div>
-   <div class="card"><div class="label">Actual to date</div><div class="value">${fmtM(o.act)}</div><div class="sub">${brandOn()?'Brand filter active':fp(o.achFy)+' of target'}</div></div>
-   <div class="card"><div class="label">Achievement vs ${st.basis=='fy'?'full target':'target to date'}</div><div class="value"><span class="badge ${cls(o.ach)}" style="font-size:18px;padding:4px 14px">${fp(o.ach)}</span></div><div class="sub">${brandOn()?'n/a with a Brand filter':(o.act>=o.ref?'Ahead by ':'Behind by ')+fmtM(Math.abs(o.act-o.ref))}</div></div>
+   <div class="card"><div class="label">Actual to date</div><div class="value">${fmtM(o.act)}</div><div class="sub">${brandOn()?'Brand/Shop filter active':fp(o.achFy)+' of target'}</div></div>
+   <div class="card"><div class="label">Achievement vs ${st.basis=='fy'?'full target':'target to date'}</div><div class="value"><span class="badge ${cls(o.ach)}" style="font-size:18px;padding:4px 14px">${fp(o.ach)}</span></div><div class="sub">${brandOn()?'n/a with a Brand/Shop filter':(o.act>=o.ref?'Ahead by ':'Behind by ')+fmtM(Math.abs(o.act-o.ref))}</div></div>
    <div class="card"><div class="label">Run-rate projection</div><div class="value">${fmtM(o.proj)}</div><div class="sub">${brandOn()?'':fp(o.projPct)+' of target · '}${mon(aM)?MON[aM]+' projected from '+aDay+' of '+dim+' days':MON[aM]+' not selected'}</div></div>
    <div class="card"><div class="label">Still needed for target</div><div class="value">${brandOn()?'n/a':fmtM(Math.max(0,o.fy-o.act))}</div><div class="sub">${brandOn()?'':o.act>=o.fy?'Target reached':(mon(aM)?MON[aM]+' target '+fmtM(ag.t[aM]):'')}</div></div>
    <div class="card"><div class="label">vs same period 2025</div><div class="value" style="color:${(o.yoy??0)>=0?'#10B981':'#EF4444'}">${sgn(o.yoy)}</div><div class="sub">${rangeLbl(cmIdx())}: ${fmtM(o.cur)} vs ${fmtM(o.prev)}</div></div>`;
@@ -446,7 +454,7 @@ function render(){
   document.getElementById('cMonth').innerHTML=monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn(),mon(aM)?(ag.a[aM]*dim/aDay-ag.a[aM]):0);
   document.getElementById('cQ').innerHTML=qChart(ag.t,ag.a);
   document.getElementById('aTitle').textContent=brandOn()?'Actual by sales person':'Achievement by sales person';
-  document.getElementById('aHint').textContent=brandOn()?'Actual sales for the selected brand(s).':'Actual ÷ '+(st.basis=='fy'?'full target':'target to date')+'. Green ≥ 100%, amber 90–100%, red < 90%.';
+  document.getElementById('aHint').textContent=brandOn()?'Actual sales for the selected brand(s)/shop(s).':'Actual ÷ '+(st.basis=='fy'?'full target':'target to date')+'. Green ≥ 100%, amber 90–100%, red < 90%.';
   document.getElementById('cAch').innerHTML=achChart(rs);
   insights(rs,o,ag);
   scorecard(rs);
@@ -454,6 +462,8 @@ function render(){
   const bd=brandData(rs);
   document.getElementById('bHint').textContent=`Same complete months in both years (${rangeLbl(cmIdx())}), ${lbl}.`;
   document.getElementById('cBrand').innerHTML=brandChart([...bd].sort((a,b)=>b.c-a.c));
+  document.getElementById('cOvBrand').innerHTML=brandChart([...bd].sort((a,b)=>b.c-a.c));
+  document.getElementById('ovBH').textContent=`Same complete months in both years (${rangeLbl(cmIdx())}). Hover for values; full list in the Brand Mix tab.`;
   const top=bd.slice(0,8).map(b=>b.b),mat=top.map(b=>bd.find(x=>x.b==b).mon);
   const oth=Array(12).fill(0);bd.slice(8).forEach(b=>b.mon.forEach((v,i)=>oth[i]+=v));
   if(bd.length>8){top.push('Other');mat.push(oth)}
@@ -464,6 +474,8 @@ function render(){
   // customers
   const cu=custData(rs),act=cu.filter(c=>c.tot>0).sort((a,b)=>b.tot-a.tot),ctot=sum(act.map(c=>c.tot));
   const named=act.filter(c=>c.n!='(no store name)');
+  document.getElementById('cOvShop').innerHTML=brandChart(cu.filter(c=>c.c>0||c.p>0).sort((a,b)=>b.c-a.c).map(c=>({b:c.n,c:c.c,p:c.p})));
+  document.getElementById('ovSH').textContent=`Same complete months in both years (${rangeLbl(cmIdx())}). Hover for the full name; full list in the Customer Insights tab.`;
   document.getElementById('custKpis').innerHTML=`<div class="card"><div class="label">Active stores</div><div class="value">${act.length.toLocaleString()}</div><div class="sub">with 2026 sales in selection</div></div>
    <div class="card"><div class="label">Top 10 share</div><div class="value">${fp(ctot>0?sum(act.slice(0,10).map(c=>c.tot))/ctot*100:null)}</div><div class="sub">of 2026 sales</div></div>
    <div class="card"><div class="label">New stores</div><div class="value">${cu.filter(c=>c.c>0&&c.p<=0).length.toLocaleString()}</div><div class="sub">no 2025 sales, same months</div></div>
@@ -478,9 +490,9 @@ function render(){
 }
 function other(){
   const inT=new Set(D.targets.map(t=>t.code)),m={};
-  D.act.forEach(([y,c,mm,b,si,a])=>{if(inT.has(c))return;if(brandOn()&&!F.brand.includes(b))return;const o=m[c]=m[c]||[c,D.names[c]||'',0,0];if(y==2026&&mon(mm))o[2]+=a;if(y==2025&&mon(mm)&&mm<=aM)o[3]+=a});
+  D.act.forEach(([y,c,mm,b,si,a])=>{if(inT.has(c))return;if(!okArr(b,si))return;const o=m[c]=m[c]||[c,D.names[c]||'',0,0];if(y==2026&&mon(mm))o[2]+=a;if(y==2025&&mon(mm)&&mm<=aM)o[3]+=a});
   const rows=Object.values(m).filter(r=>Math.abs(r[2])>1e4||Math.abs(r[3])>1e4).sort((a,b)=>b[2]-a[2]);
-  const ts=sum(rows.map(r=>r[2])),all=sum(D.act.filter(r=>r[0]==2026&&mon(r[2])&&(!brandOn()||F.brand.includes(r[3]))).map(r=>r[5]));
+  const ts=sum(rows.map(r=>r[2])),all=sum(D.act.filter(r=>r[0]==2026&&mon(r[2])&&okArr(r[3],r[4])).map(r=>r[5]));
   document.getElementById('tblOther').innerHTML=`<thead><tr><th style="cursor:default">Code</th><th style="cursor:default;text-align:left">Name</th><th style="cursor:default">2026</th><th style="cursor:default">2025 (same months)</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0]||'(blank)')}</td><td style="text-align:left">${esc(r[1])}</td><td class="tnum">${fmtN(r[2])}</td><td class="tnum">${fmtN(r[3])}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total (${fp(all?ts/all*100:null)} of all 2026 frame sales in view)</td><td class="tnum">${fmtN(ts)}</td><td></td></tr></tfoot>`;
 }
 function cats(){
@@ -495,6 +507,7 @@ makeMsel('ms-group','group','group',()=>[{v:'Non-Thelios',l:'Non-Thelios'},{v:'T
 makeMsel('ms-region','region','region',()=>[{v:'BKK',l:'Bangkok'},{v:'UC',l:'Upcountry'}]);
 makeMsel('ms-month','month','month',()=>MON.map((m,i)=>({v:i,l:m+' 2026',s:i==aM?'partial':''})));
 makeMsel('ms-brand','brand','brand',()=>allBrands.map(b=>({v:b,l:b})));
+makeMsel('ms-shop','shop','shop name',()=>shopOpts);
 basisSeg();cats();render();
 </script>
 </body>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Function Translations – SAT Math Step by Step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav"><a href="index.html">&larr; All lessons</a></div>
+<div class="lessonno">Lesson 5</div>
+<h1>Function Translations</h1>
+<p class="intro">"Translating" a graph means sliding it up, down, left or right without turning or stretching it. This lesson shows you how a slide changes the equation, and how to use that to answer questions.</p>
+
+<div class="card idea">
+<h2>The big idea</h2>
+<p>Picture a graph drawn on a sheet of tracing paper. You slide the paper somewhere else. The shape does not change, only the position. Every point moves the same amount in the same direction.</p>
+<p>The trick is knowing what that slide does to the equation. Up and down are easy. Left and right feel backwards, so be careful with those.</p>
+</div>
+
+<div class="card keybox">
+<h2>Tools you need to remember</h2>
+<h3>1. Sliding a function f(x)</h3>
+<table>
+<tr><th>Slide</th><th>New function</th><th>Feels...</th></tr>
+<tr><td>Up k units</td><td>f(x) + k</td><td>normal</td></tr>
+<tr><td>Down k units</td><td>f(x) &minus; k</td><td>normal</td></tr>
+<tr><td>Right h units</td><td>f(x &minus; h)</td><td>backwards</td></tr>
+<tr><td>Left h units</td><td>f(x + h)</td><td>backwards</td></tr>
+</table>
+<p>Why backwards? To get the same output as before, the new graph needs a bigger x if it moved right, so we subtract inside to cancel it out.</p>
+<h3>2. Sliding any equation with x and y</h3>
+<p>Replace x with (x &minus; h) for a slide right h. Replace y with (y &minus; k) for a slide up k. Same backwards rule applies.</p>
+<h3>3. Vertex form of a parabola</h3>
+<span class="eq">y = a(x &minus; h)&sup2; + k &nbsp; has vertex (h, k)</span>
+<h3>4. Circle equation</h3>
+<span class="eq">(x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2; &nbsp; has center (h, k) and radius r</span>
+<h3>5. Finding intercepts</h3>
+<p><strong>x-intercept:</strong> put y = 0. &nbsp; <strong>y-intercept:</strong> put x = 0.</p>
+<h3>6. The top of a parabola that opens downward</h3>
+<p>For y = ax&sup2; + bx + c, the x-value of the highest or lowest point (the vertex) is:</p>
+<span class="eq">x = <span class="frac"><span>&minus;b</span><span>2a</span></span></span>
+</div>
+
+<!-- Q1 -->
+<div class="card question">
+<div class="qnum">Question 1</div>
+<p class="ask">The function f is defined by f(x) = 5x<sup>4</sup>. In the xy-plane, the graph of y = g(x) is the result of shifting the graph of y = f(x) up 2 units. Which equation defines function g?</p>
+<ul class="choices">
+<li>A) g(x) = <span class="frac"><span>5</span><span>2</span></span>x<sup>4</sup></li>
+<li>B) g(x) = 5x&sup2;</li>
+<li>C) g(x) = 5x<sup>4</sup> + 2</li>
+<li>D) g(x) = 5x<sup>4</sup> &minus; 2</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Use the table.</span>Up 2 units means "add 2 outside": g(x) = f(x) + 2.</li>
+<li><span class="steplabel">Put in f(x).</span><span class="eq">g(x) = 5x<sup>4</sup> + 2</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C</div>
+</div>
+
+<!-- Q2 -->
+<div class="card question">
+<div class="qnum">Question 2</div>
+<p class="ask">The function f is defined by f(x) = 3(2)<sup>x</sup>. In the xy-plane, the graph of y = g(x) is the result of shifting the graph of y = f(x) left 5 units. Which equation defines function g?</p>
+<ul class="choices">
+<li>A) g(x) = 3(2)<sup>x</sup> + 5</li>
+<li>B) g(x) = 3(2)<sup>x+5</sup></li>
+<li>C) g(x) = 3(2)<sup>x</sup> &minus; 5</li>
+<li>D) g(x) = 3(2)<sup>x&minus;5</sup></li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Use the table.</span>Left 5 means "add 5 inside": g(x) = f(x + 5).</li>
+<li><span class="steplabel">Replace every x in f with (x + 5).</span>f(x) = 3(2)<sup>x</sup> becomes<span class="eq">g(x) = 3(2)<sup>x+5</sup></span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>B</div>
+<div class="trap"><strong>Why the others are wrong:</strong> A and C slide the graph up and down (the 5 is outside). D slides it right, not left.</div>
+</div>
+
+<!-- Q3 -->
+<div class="card question">
+<div class="qnum">Question 3</div>
+<p class="ask">The function f is defined by f(x) = x<span class="sqrt">&radic;<span>x + 5</span></span>. In the xy-plane, the graph of y = g(x) is the result of translating the graph of y = f(x) up 8 units. What is the value of g(4)?</p>
+<ol class="steps">
+<li><span class="steplabel">Write g in terms of f.</span>Up 8 units:<span class="eq">g(x) = f(x) + 8</span></li>
+<li><span class="steplabel">Find f(4) first.</span>Put x = 4 into f(x) = x&radic;(x + 5).<span class="eq">f(4) = 4 &times; <span class="sqrt">&radic;<span>4 + 5</span></span> = 4 &times; <span class="sqrt">&radic;<span>9</span></span> = 4 &times; 3 = 12</span></li>
+<li><span class="steplabel">Add the 8.</span><span class="eq">g(4) = f(4) + 8 = 12 + 8 = 20</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>20</div>
+</div>
+
+<!-- Q4 -->
+<div class="card question">
+<div class="qnum">Question 4</div>
+<p class="ask">The function f is defined by f(x) = &minus;4x &minus; 7. In the xy-plane, the graph of y = g(x) is the result of translating the graph of y = f(x) right 3 units and down 9 units. What is the value of x when g(x) = &minus;8?</p>
+<ol class="steps">
+<li><span class="steplabel">Write g in terms of f.</span>Right 3 means replace x with (x &minus; 3). Down 9 means subtract 9 at the end.<span class="eq">g(x) = f(x &minus; 3) &minus; 9</span></li>
+<li><span class="steplabel">Put in the rule for f.</span>Everywhere f has an x, write (x &minus; 3).<span class="eq">g(x) = &minus;4(x &minus; 3) &minus; 7 &minus; 9</span></li>
+<li><span class="steplabel">Simplify.</span><span class="eq">g(x) = &minus;4x + 12 &minus; 7 &minus; 9 = &minus;4x &minus; 4</span></li>
+<li><span class="steplabel">Set g(x) = &minus;8 and solve.</span><span class="eq">&minus;4x &minus; 4 = &minus;8</span><span class="eq">&minus;4x = &minus;4</span><span class="eq">x = 1</span></li>
+<li><span class="steplabel">Check.</span>g(1) = &minus;4(1) &minus; 4 = &minus;8. &#10003;</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>x = 1</div>
+</div>
+
+<!-- Q5 -->
+<div class="card question">
+<div class="qnum">Question 5</div>
+<p class="ask">The graph of 4x &minus; 3y = 10 is translated left 5 units in the xy-plane. What is the x-coordinate of the x-intercept of the resulting graph?</p>
+<ol class="steps">
+<li><span class="steplabel">Write the new equation.</span>Left 5 means replace x with (x + 5).<span class="eq">4(x + 5) &minus; 3y = 10</span></li>
+<li><span class="steplabel">Find the x-intercept.</span>The x-intercept is where y = 0.<span class="eq">4(x + 5) &minus; 3(0) = 10</span><span class="eq">4(x + 5) = 10</span></li>
+<li><span class="steplabel">Solve.</span>Divide both sides by 4.<span class="eq">x + 5 = 2.5</span><span class="eq">x = &minus;2.5</span></li>
+<li><span class="steplabel">Quick check another way.</span>The old x-intercept was 4x = 10, so x = 2.5. Sliding left 5 gives 2.5 &minus; 5 = &minus;2.5. &#10003; (A pure left slide moves the intercept straight left.)</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>&minus;2.5 (which is &minus;<span class="frac"><span>5</span><span>2</span></span>)</div>
+</div>
+
+<!-- Q6 -->
+<div class="card question">
+<div class="qnum">Question 6</div>
+<p class="ask">The graph of &minus;7x &minus; 8y = 13 is translated up 2 units in the xy-plane. What is the y-coordinate of the y-intercept of the resulting graph?</p>
+<ol class="steps">
+<li><span class="steplabel">Write the new equation.</span>Up 2 means replace y with (y &minus; 2).<span class="eq">&minus;7x &minus; 8(y &minus; 2) = 13</span></li>
+<li><span class="steplabel">Find the y-intercept.</span>The y-intercept is where x = 0.<span class="eq">&minus;7(0) &minus; 8(y &minus; 2) = 13</span><span class="eq">&minus;8(y &minus; 2) = 13</span></li>
+<li><span class="steplabel">Solve.</span>Divide both sides by &minus;8.<span class="eq">y &minus; 2 = &minus;<span class="frac"><span>13</span><span>8</span></span></span>Add 2 (which is <span class="frac"><span>16</span><span>8</span></span>).<span class="eq">y = <span class="frac"><span>16</span><span>8</span></span> &minus; <span class="frac"><span>13</span><span>8</span></span> = <span class="frac"><span>3</span><span>8</span></span></span></li>
+<li><span class="steplabel">Quick check another way.</span>Old y-intercept: &minus;8y = 13, so y = &minus;1.625. Sliding up 2 gives &minus;1.625 + 2 = 0.375 = 3/8. &#10003;</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span><span class="frac"><span>3</span><span>8</span></span> (or 0.375)</div>
+</div>
+
+<!-- Q7 -->
+<div class="card question">
+<div class="qnum">Question 7</div>
+<p class="ask">The graph of 6x + 3y = &minus;19 is translated right 1 unit and down 3 units in the xy-plane. What is the x-coordinate of the x-intercept of the resulting graph?</p>
+<ol class="steps">
+<li><span class="steplabel">Write the new equation.</span>Right 1: replace x with (x &minus; 1). Down 3: replace y with (y + 3).<span class="eq">6(x &minus; 1) + 3(y + 3) = &minus;19</span></li>
+<li><span class="steplabel">Simplify the equation.</span><span class="eq">6x &minus; 6 + 3y + 9 = &minus;19</span><span class="eq">6x + 3y + 3 = &minus;19</span><span class="eq">6x + 3y = &minus;22</span></li>
+<li><span class="steplabel">Find the x-intercept (put y = 0).</span><span class="eq">6x = &minus;22</span><span class="eq">x = &minus;<span class="frac"><span>22</span><span>6</span></span> = &minus;<span class="frac"><span>11</span><span>3</span></span></span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>&minus;<span class="frac"><span>11</span><span>3</span></span> (about &minus;3.67)</div>
+<div class="trap"><strong>Common mistake:</strong> only moving the old x-intercept 1 unit right. Because the graph also slides down, it crosses the x-axis at a different spot. Always rebuild the equation first.</div>
+</div>
+
+<!-- Q8 -->
+<div class="card question">
+<div class="qnum">Question 8</div>
+<p class="ask">f(x) = 2(x + 3)&sup2; &minus; 8. The equation above can be represented by a parabola in the xy-plane. The parabola is then translated so that the vertex is at (1, &minus;5). Which of the following best describes the translation?</p>
+<ul class="choices">
+<li>A) 3 units in the negative x direction and 4 units in the negative y direction</li>
+<li>B) 3 units in the negative x direction and 4 units in the positive y direction</li>
+<li>C) 4 units in the positive x direction and 3 units in the negative y direction</li>
+<li>D) 4 units in the positive x direction and 3 units in the positive y direction</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the original vertex.</span>The form is a(x &minus; h)&sup2; + k. We have (x + 3), which is (x &minus; (&minus;3)). So h = &minus;3 and k = &minus;8.<span class="eq">Old vertex = (&minus;3, &minus;8)</span></li>
+<li><span class="steplabel">The new vertex is given.</span><span class="eq">New vertex = (1, &minus;5)</span></li>
+<li><span class="steplabel">Find the x change.</span>New x minus old x: 1 &minus; (&minus;3) = 4. Positive, so it moved 4 units in the positive x direction.</li>
+<li><span class="steplabel">Find the y change.</span>New y minus old y: &minus;5 &minus; (&minus;8) = 3. Positive, so it moved 3 units in the positive y direction.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>D</div>
+<div class="trap"><strong>Common mistake:</strong> reading the vertex as (3, 8) by copying the signs. In vertex form the x-part has the opposite sign: (x + 3) means h = &minus;3.</div>
+</div>
+
+<!-- Q9 -->
+<div class="card question">
+<div class="qnum">Question 9</div>
+<p class="ask">f(x) = &minus;4x&sup2; &minus; 72x + 7. The function g is defined by g(x) = f(x &minus; 5). For what value of x does g(x) reach its maximum?</p>
+<ol class="steps">
+<li><span class="steplabel">Find where f reaches its maximum.</span>f has a negative number in front of x&sup2;, so the parabola opens downward and has a highest point. The vertex x-value is &minus;b &divide; 2a, with a = &minus;4 and b = &minus;72.<span class="eq">x = <span class="frac"><span>&minus;(&minus;72)</span><span>2(&minus;4)</span></span> = <span class="frac"><span>72</span><span>&minus;8</span></span> = &minus;9</span></li>
+<li><span class="steplabel">Understand g.</span>g(x) = f(x &minus; 5) means f has been slid <strong>right 5</strong>. So the highest point also slides right 5.</li>
+<li><span class="steplabel">Move the x-value.</span><span class="eq">&minus;9 + 5 = &minus;4</span></li>
+<li><span class="steplabel">Check.</span>For g to be at its top, the input to f, which is (x &minus; 5), must be &minus;9. So x &minus; 5 = &minus;9 gives x = &minus;4. &#10003;</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>x = &minus;4</div>
+</div>
+
+<!-- Q10 -->
+<div class="card question">
+<div class="qnum">Question 10</div>
+<p class="ask">x&sup2; + (y &minus; 6)&sup2; = 81. The equation above represents Circle A. Circle B is obtained by shifting Circle A down 3 units in the xy-plane. Which of the following equations represents Circle B?</p>
+<ul class="choices">
+<li>A) x&sup2; + (y &minus; 9)&sup2; = 81</li>
+<li>B) x&sup2; + (y &minus; 3)&sup2; = 81</li>
+<li>C) x&sup2; + (y &minus; 3)&sup2; = 9</li>
+<li>D) (x + 3)&sup2; + y&sup2; = 81</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Read Circle A.</span>The form is (x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2;. Here h = 0, k = 6, and r&sup2; = 81 (so r = 9). The center is (0, 6).</li>
+<li><span class="steplabel">Slide the center down 3.</span><span class="eq">New center = (0, 6 &minus; 3) = (0, 3)</span></li>
+<li><span class="steplabel">Write Circle B.</span>Same radius (a slide does not change the size), new center.<span class="eq">x&sup2; + (y &minus; 3)&sup2; = 81</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>B</div>
+<div class="trap"><strong>Why the others are wrong:</strong> A moved the circle up 3 (6 + 3 = 9). C changed the radius to 3 (81 became 9). D moved it left instead of down.</div>
+</div>
+
+<div class="pager">
+<a href="lesson-04-factoring.html">&larr; Previous: Factoring</a>
+<a href="lesson-06-linear-systems-solutions.html">Next: Linear Systems &rarr;</a>
+</div>
+
+</div>
+</body>
+</html>

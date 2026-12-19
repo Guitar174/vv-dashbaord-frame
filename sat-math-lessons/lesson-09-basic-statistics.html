@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Basic Statistics – SAT Math Step by Step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav"><a href="index.html">&larr; All lessons</a></div>
+<div class="lessonno">Lesson 9</div>
+<h1>Basic Statistics</h1>
+<p class="intro">Mean, median, range, and how to read tables, histograms, dot plots, bar charts and box plots. These are the building blocks of every data question on the SAT.</p>
+
+<div class="card idea">
+<h2>The big idea</h2>
+<p>A list of numbers is hard to understand all at once. Statistics gives us a few "summary numbers" that describe the whole list: the typical value (mean, median) and how spread out it is (range, standard deviation).</p>
+</div>
+
+<div class="card keybox">
+<h2>Tools you need to remember</h2>
+<h3>1. Mean (the average)</h3>
+<span class="eq">mean = <span class="frac"><span>sum of all values</span><span>how many values</span></span></span>
+<h3>2. Median (the middle)</h3>
+<p>Put the numbers in order from smallest to largest.<br>&bull; Odd count: the middle one.<br>&bull; Even count: add the two middle ones and divide by 2.</p>
+<h3>3. Range</h3>
+<span class="eq">range = maximum &minus; minimum</span>
+<h3>4. Frequency table</h3>
+<p>The "frequency" is how many times a value appears. To get the total of the data: multiply each value by its frequency and add them all up. To get how many values there are: add all the frequencies.</p>
+<h3>5. Histogram</h3>
+<p>Each bar tells you how many data points have that value (or fall in that interval). The height of a bar is its frequency. Add the heights to find the total count.</p>
+<h3>6. Standard deviation</h3>
+<p>It measures how spread out the data is from the mean. More spread out = bigger standard deviation. Data bunched near the mean = smaller standard deviation.</p>
+<h3>7. Combining two groups</h3>
+<span class="eq">combined mean = <span class="frac"><span>(n<sub>1</sub> &times; mean<sub>1</sub>) + (n<sub>2</sub> &times; mean<sub>2</sub>)</span><span>n<sub>1</sub> + n<sub>2</sub></span></span></span>
+<p>This is a "weighted average". The bigger group counts more.</p>
+<h3>8. Effects of changing the data</h3>
+<p>&bull; Add or subtract the same number from everything: mean and median shift by that amount, but <strong>range and standard deviation do not change</strong>.<br>&bull; Remove one very high number: mean goes down (a lot), median goes down (a little or not at all).</p>
+<h3>9. Box plot</h3>
+<p>Five numbers: minimum (left whisker end), Q1 (left edge of box), median (line in the box), Q3 (right edge of box), maximum (right whisker end). Each of the four sections holds about 25% of the data.</p>
+</div>
+
+<div class="card keybox">
+<h3>Data for Questions 1 and 2</h3>
+<p>9, 26, 11, 3, 4, 7</p>
+</div>
+
+<!-- Q1 -->
+<div class="card question">
+<div class="qnum">Question 1</div>
+<p class="ask">What is the mean of the data shown?</p>
+<ol class="steps">
+<li><span class="steplabel">Add the numbers.</span><span class="eq">9 + 26 + 11 + 3 + 4 + 7 = 60</span></li>
+<li><span class="steplabel">Count the numbers.</span>There are 6.</li>
+<li><span class="steplabel">Divide.</span><span class="eq">60 &divide; 6 = 10</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>10</div>
+</div>
+
+<!-- Q2 -->
+<div class="card question">
+<div class="qnum">Question 2</div>
+<p class="ask">What is the median of the data shown?</p>
+<ol class="steps">
+<li><span class="steplabel">Put in order.</span><span class="eq">3, 4, 7, 9, 11, 26</span></li>
+<li><span class="steplabel">Find the middle.</span>6 numbers, so the middle is between the 3rd and 4th numbers: 7 and 9.</li>
+<li><span class="steplabel">Average the two middle numbers.</span><span class="eq">(7 + 9) &divide; 2 = 8</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>8</div>
+</div>
+
+<div class="card keybox">
+<h3>Frequency table for Questions 3 to 7</h3>
+<table>
+<tr><th>Value</th><td>3</td><td>7</td><td>12</td><td>14</td><td>17</td><td>24</td><td>51</td></tr>
+<tr><th>Frequency</th><td>2</td><td>5</td><td>7</td><td>3</td><td>8</td><td>4</td><td>1</td></tr>
+</table>
+</div>
+
+<!-- Q3 -->
+<div class="card question">
+<div class="qnum">Question 3</div>
+<p class="ask">What is the mean of the data set summarized in the frequency table?</p>
+<ol class="steps">
+<li><span class="steplabel">Find the total of all data.</span>Multiply each value by how many times it appears:<br>3 &times; 2 = 6<br>7 &times; 5 = 35<br>12 &times; 7 = 84<br>14 &times; 3 = 42<br>17 &times; 8 = 136<br>24 &times; 4 = 96<br>51 &times; 1 = 51<span class="eq">6 + 35 + 84 + 42 + 136 + 96 + 51 = 450</span></li>
+<li><span class="steplabel">Find how many data points.</span>Add the frequencies.<span class="eq">2 + 5 + 7 + 3 + 8 + 4 + 1 = 30</span></li>
+<li><span class="steplabel">Divide.</span><span class="eq">450 &divide; 30 = 15</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>15</div>
+</div>
+
+<!-- Q4 -->
+<div class="card question">
+<div class="qnum">Question 4</div>
+<p class="ask">What is the median of the data set summarized in the frequency table?</p>
+<ol class="steps">
+<li><span class="steplabel">The total is 30 values.</span>That is an even number, so the median is the average of the 15th and 16th values (when sorted).</li>
+<li><span class="steplabel">Count up the table (it is already sorted).</span>The value 3 covers positions 1 to 2.<br>The value 7 covers positions 3 to 7.<br>The value 12 covers positions 8 to 14.<br>The value 14 covers positions 15 to 17.</li>
+<li><span class="steplabel">Find the 15th and 16th.</span>Both are in the group of 14s.</li>
+<li><span class="steplabel">Average them.</span><span class="eq">(14 + 14) &divide; 2 = 14</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>14</div>
+</div>
+
+<!-- Q5-7 -->
+<div class="card question">
+<div class="qnum">Question 5</div>
+<p class="ask">What is the minimum of the data set summarized in the frequency table?</p>
+<ol class="steps">
+<li><span class="steplabel">Look for the smallest value in the table.</span>The smallest value listed is 3 (and it appears twice, so it really is in the data).</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>3</div>
+</div>
+
+<div class="card question">
+<div class="qnum">Question 6</div>
+<p class="ask">What is the maximum of the data set summarized in the frequency table?</p>
+<ol class="steps">
+<li><span class="steplabel">Look for the biggest value in the table.</span>The biggest value is 51 (frequency 1, so it appears once).</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>51</div>
+</div>
+
+<div class="card question">
+<div class="qnum">Question 7</div>
+<p class="ask">What is the range of the data set summarized in the frequency table?</p>
+<ol class="steps">
+<li><span class="steplabel">Use maximum minus minimum.</span><span class="eq">51 &minus; 3 = 48</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>48</div>
+</div>
+
+<div class="card keybox">
+<h3>Histogram for Questions 8 to 10 (grades of 15 students)</h3>
+<p>Each bar is centered on a grade. Heights read from the graph:</p>
+<table>
+<tr><th>Grade</th><td>74</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td></tr>
+<tr><th>Number of students</th><td>1</td><td>2</td><td>4</td><td>1</td><td>2</td><td>4</td><td>1</td></tr>
+</table>
+<p>Check: 1 + 2 + 4 + 1 + 2 + 4 + 1 = 15 students. &#10003; (Grades 75 and 76 have no bars, so 0 students.)</p>
+</div>
+
+<!-- Q8 -->
+<div class="card question">
+<div class="qnum">Question 8</div>
+<p class="ask">What is the mean grade of the 15 students in the class?</p>
+<ol class="steps">
+<li><span class="steplabel">Multiply each grade by its number of students.</span>74 &times; 1 = 74<br>77 &times; 2 = 154<br>78 &times; 4 = 312<br>79 &times; 1 = 79<br>80 &times; 2 = 160<br>81 &times; 4 = 324<br>82 &times; 1 = 82</li>
+<li><span class="steplabel">Add them.</span><span class="eq">74 + 154 + 312 + 79 + 160 + 324 + 82 = 1185</span></li>
+<li><span class="steplabel">Divide by 15 students.</span><span class="eq">1185 &divide; 15 = 79</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>79</div>
+</div>
+
+<!-- Q9 -->
+<div class="card question">
+<div class="qnum">Question 9</div>
+<p class="ask">What is the median grade of the 15 students in the class?</p>
+<ol class="steps">
+<li><span class="steplabel">Find the middle position.</span>15 students (odd), so the median is the 8th grade in order: (15 + 1) &divide; 2 = 8.</li>
+<li><span class="steplabel">Count through the bars.</span>74 covers position 1.<br>77 covers positions 2 to 3.<br>78 covers positions 4 to 7.<br>79 covers position 8.</li>
+<li><span class="steplabel">Read the 8th.</span>It is 79.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>79</div>
+</div>
+
+<!-- Q10 -->
+<div class="card question">
+<div class="qnum">Question 10</div>
+<p class="ask">What is the range of the data summarized in the histogram?</p>
+<ol class="steps">
+<li><span class="steplabel">Find the lowest and highest grades.</span>Lowest = 74. Highest = 82.</li>
+<li><span class="steplabel">Subtract.</span><span class="eq">82 &minus; 74 = 8</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>8</div>
+</div>
+
+<div class="card keybox">
+<h3>Histograms for Question 11</h3>
+<p><strong>Data set A</strong> (16 integers): 30 to 39: 3 numbers, 40 to 49: 6 numbers, 50 to 59: 5 numbers, 60 to 69: 2 numbers.<br>
+<strong>Data set B</strong> (16 integers): 40 to 49: 3 numbers, 50 to 59: 6 numbers, 60 to 69: 5 numbers, 70 to 79: 2 numbers.</p>
+</div>
+
+<!-- Q11 -->
+<div class="card question">
+<div class="qnum">Question 11</div>
+<p class="ask">Two data sets each containing 16 integers are summarized in the histograms shown. For the histogram, the first interval represents the frequency of integers greater than or equal to 30, but less than 40. The second interval represents the frequency of integers greater than or equal to 40, but less than 50, and so on. The mean of data set A is equal to a. The mean of data set B is equal to b. What is the <u>smallest</u> possible value of <span class="frac"><span>b</span><span>a</span></span>? Round your answer to the nearest hundredth.</p>
+<ol class="steps">
+<li><span class="steplabel">Understand the goal.</span>We want b &divide; a to be as small as possible. That happens when b is as small as it can be and a is as big as it can be.</li>
+<li><span class="steplabel">Smallest possible b.</span>Put every number in B at the bottom of its interval (integers, so exactly the lower end).<span class="eq">40 &times; 3 + 50 &times; 6 + 60 &times; 5 + 70 &times; 2</span><span class="eq">= 120 + 300 + 300 + 140 = 860</span><span class="eq">b = 860 &divide; 16 = 53.75</span></li>
+<li><span class="steplabel">Largest possible a.</span>Put every number in A at the top of its interval. The interval "30 up to but not including 40" tops out at the integer 39 (not 40).<span class="eq">39 &times; 3 + 49 &times; 6 + 59 &times; 5 + 69 &times; 2</span><span class="eq">= 117 + 294 + 295 + 138 = 844</span><span class="eq">a = 844 &divide; 16 = 52.75</span></li>
+<li><span class="steplabel">Divide.</span><span class="eq"><span class="frac"><span>b</span><span>a</span></span> = <span class="frac"><span>53.75</span><span>52.75</span></span> = <span class="frac"><span>860</span><span>844</span></span> &asymp; 1.0190</span></li>
+<li><span class="steplabel">Round to the nearest hundredth.</span><span class="eq">1.02</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>1.02</div>
+<div class="trap"><strong>Common mistake:</strong> using 40 as the top of the first interval. The integers must be <em>less than</em> 40, so the biggest allowed is 39.</div>
+</div>
+
+<!-- Q12 -->
+<div class="card question">
+<div class="qnum">Question 12</div>
+<p class="ask">Data set A consists of the prices of 42 video games and has a mean of 25 dollars. Data set B consists of the prices of 38 video games and has a mean of 45 dollars. Data set C consists of the prices of all video games from data sets A and B. What is the mean price, in dollars, of data set C?</p>
+<ol class="steps">
+<li><span class="steplabel">Find the total money in A.</span><span class="eq">42 &times; 25 = 1050</span></li>
+<li><span class="steplabel">Find the total money in B.</span><span class="eq">38 &times; 45 = 1710</span></li>
+<li><span class="steplabel">Combine.</span>Total money = 1050 + 1710 = 2760. Total games = 42 + 38 = 80.</li>
+<li><span class="steplabel">Divide.</span><span class="eq">2760 &divide; 80 = 34.5</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>$34.50</div>
+<div class="trap"><strong>Common mistake:</strong> averaging the two means: (25 + 45) &divide; 2 = 35. That is wrong because the groups have different sizes. A has more games, so the answer must be closer to 25.</div>
+</div>
+
+<div class="card keybox">
+<h3>Dot plots for Question 13</h3>
+<p>Each dot is one data value.<br>
+<strong>Data set A</strong>: value 3 has 3 dots, 4 has 4 dots, 5 has 3 dots, 6 has 4 dots, 7 has 3 dots. All values lie between 3 and 7.<br>
+<strong>Data set B</strong>: value 2 has 2 dots, 3 has 3 dots, 4 has 2 dots, 5 has 3 dots, 6 has 2 dots, 7 has 3 dots, 8 has 2 dots. All values lie between 2 and 8.</p>
+</div>
+
+<!-- Q13 -->
+<div class="card question">
+<div class="qnum">Question 13</div>
+<p class="ask">Which of the following is true about the standard deviations of the two data sets in the dotplots above?</p>
+<ul class="choices">
+<li>A) The standard deviation of data set B is larger than the standard deviation of data set A.</li>
+<li>B) The standard deviation of data set A is larger than the standard deviation of data set B.</li>
+<li>C) The standard deviation of data set A is equal to the standard deviation of data set B.</li>
+<li>D) There is not enough information available to compare the standard deviations of the two data sets.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the center of each.</span>Both data sets are balanced around 5, so both have a mean of 5.</li>
+<li><span class="steplabel">Compare the spread.</span>Data set A runs from 3 to 7. Data set B runs from 2 to 8, and has more dots out at the far ends (2 and 8).</li>
+<li><span class="steplabel">Decide.</span>Standard deviation measures how far the data is from the mean. B is more spread out, so B has the larger standard deviation.</li>
+<li><span class="steplabel">Optional check with numbers.</span>Each set has 17 dots. For A, add up (distance from 5) squared: 3 dots at distance 2 (twice, one each side: 6 dots total) &rarr; 6 &times; 4 = 24, plus 8 dots at distance 1 &rarr; 8 &times; 1 = 8. Total 32, and 32 &divide; 17 &asymp; 1.88. For B: 4 dots at distance 3 &rarr; 36, 6 dots at distance 2 &rarr; 24, 4 dots at distance 1 &rarr; 4. Total 64, and 64 &divide; 17 &asymp; 3.76. B is clearly bigger.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>A</div>
+</div>
+
+<div class="card keybox">
+<h3>Bar chart for Questions 14 and 15 (views in thousands)</h3>
+<table>
+<tr><th>Country</th><td>India</td><td>Pakistan</td><td>USA</td><td>Bangladesh</td><td>Nepal</td></tr>
+<tr><th>Views (thousands)</th><td>24</td><td>24</td><td>35</td><td>15</td><td>33</td></tr>
+</table>
+<p>The USA bar reaches a little past the 30 line, at 35. Nepal is 33.</p>
+</div>
+
+<!-- Q14 -->
+<div class="card question">
+<div class="qnum">Question 14</div>
+<p class="ask">What is the mean number of views for the countries summarized in the chart, in thousands?</p>
+<ol class="steps">
+<li><span class="steplabel">Add.</span><span class="eq">24 + 24 + 35 + 15 + 33 = 131</span></li>
+<li><span class="steplabel">Divide by 5 countries.</span><span class="eq">131 &divide; 5 = 26.2</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>26.2 thousand views</div>
+</div>
+
+<!-- Q15 -->
+<div class="card question">
+<div class="qnum">Question 15</div>
+<p class="ask">What is the median number of views for the countries summarized in the chart, in thousands?</p>
+<ol class="steps">
+<li><span class="steplabel">Sort the five numbers.</span><span class="eq">15, 24, 24, 33, 35</span></li>
+<li><span class="steplabel">Pick the middle (3rd) one.</span>24</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>24 thousand views</div>
+</div>
+
+<div class="card keybox">
+<h3>Histogram for Question 16 (grades of 20 students)</h3>
+<table>
+<tr><th>Grade</th><td>76</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>96</td></tr>
+<tr><th>Students</th><td>1</td><td>4</td><td>3</td><td>2</td><td>3</td><td>4</td><td>2</td><td>1</td></tr>
+</table>
+<p>Check: 1 + 4 + 3 + 2 + 3 + 4 + 2 + 1 = 20. &#10003;</p>
+</div>
+
+<!-- Q16 -->
+<div class="card question">
+<div class="qnum">Question 16</div>
+<p class="ask">The grades of 20 students in a class are shown in the histogram above. The student with a grade of 96 will be removed from the data set since they are being transferred to an honors section. How will this change impact the mean and median grade of the class?</p>
+<ul class="choices">
+<li>A) The mean and the median will increase.</li>
+<li>B) The mean and the median will decrease.</li>
+<li>C) The mean will increase, and the median will remain the same.</li>
+<li>D) The mean will decrease, and the median will remain the same.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Mean.</span>96 is much higher than all the other grades (76 to 82). Removing a very high number drags the average down. So the mean decreases.</li>
+<li><span class="steplabel">Median before (20 students).</span>The median is the average of the 10th and 11th grades. Count: 76 (position 1), 77 (positions 2 to 5), 78 (6 to 8), 79 (9 to 10), 80 (11 to 13). The 10th is 79 and the 11th is 80.<span class="eq">(79 + 80) &divide; 2 = 79.5</span></li>
+<li><span class="steplabel">Median after (19 students).</span>Now there are 19 grades, so the median is the 10th grade. The top grade (96) was at the end of the list, so positions 1 to 10 have not changed. The 10th is 79.</li>
+<li><span class="steplabel">Compare.</span>The median went from 79.5 down to 79. It decreased.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>B (mean and median both decrease)</div>
+<div class="trap"><strong>Common mistake:</strong> thinking "the median doesn't change because it ignores extreme values". It ignores how extreme the value is, but removing a value still changes how many numbers are on each side of the middle.</div>
+</div>
+
+<!-- Q17 -->
+<div class="card question">
+<div class="qnum">Question 17</div>
+<p class="ask">Data set A consists of 17 values. Data set B is created by subtracting 6 from each of the values in data set A. Which of the following correctly compares the medians and ranges?</p>
+<ul class="choices">
+<li>A) The median of data set B is equal to the median of data set A, and the range of data set B is equal to the range of data set A.</li>
+<li>B) The median of data set B is equal to the median of data set A, and the range of data set B is less than the range of data set A.</li>
+<li>C) The median of data set B is less than the median of data set A, and the range of data set B is equal to the range of data set A.</li>
+<li>D) The median of data set B is less than the median of data set A, and the range of data set B is less than the range of data set A.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Try a small example.</span>Let A = 10, 12, 20. Median = 12. Range = 20 &minus; 10 = 10.<br>Subtract 6 from each to get B = 4, 6, 14. Median = 6. Range = 14 &minus; 4 = 10.</li>
+<li><span class="steplabel">See the pattern.</span>The median dropped by 6 (so it is less). The range stayed the same.</li>
+<li><span class="steplabel">Why?</span>Subtracting the same number from every value slides the whole list down. Everything shifts together, including the middle. The distance between the biggest and smallest does not change: (max &minus; 6) &minus; (min &minus; 6) = max &minus; min.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C</div>
+</div>
+
+<div class="card keybox">
+<h3>Box plots for Questions 18 to 20</h3>
+<table>
+<tr><th></th><th>Minimum</th><th>Q1</th><th>Median</th><th>Q3</th><th>Maximum</th></tr>
+<tr><td>First (green)</td><td>7</td><td>11</td><td>18</td><td>20</td><td>24</td></tr>
+<tr><td>Second (red)</td><td>4</td><td>8</td><td>15</td><td>22</td><td>30</td></tr>
+</table>
+</div>
+
+<!-- Q18 -->
+<div class="card question">
+<div class="qnum">Question 18</div>
+<p class="ask">What is the positive difference between the medians of the two boxplots?</p>
+<ol class="steps">
+<li><span class="steplabel">Read the medians.</span>The median is the line inside the box. Green: 18. Red: 15.</li>
+<li><span class="steplabel">Subtract (big minus small).</span><span class="eq">18 &minus; 15 = 3</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>3</div>
+</div>
+
+<!-- Q19 -->
+<div class="card question">
+<div class="qnum">Question 19</div>
+<p class="ask">What is the product of the ranges of the two boxplots?</p>
+<ol class="steps">
+<li><span class="steplabel">Find each range (the ends of the whiskers).</span>Green: 24 &minus; 7 = 17.<br>Red: 30 &minus; 4 = 26.</li>
+<li><span class="steplabel">Multiply.</span><span class="eq">17 &times; 26 = 442</span></li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>442</div>
+</div>
+
+<!-- Q20 -->
+<div class="card question">
+<div class="qnum">Question 20</div>
+<p class="ask">For the second (red) boxplot, approximately what percentage of the data lies between 4 and 15?</p>
+<ol class="steps">
+<li><span class="steplabel">Locate 4 and 15 on the red plot.</span>4 is the minimum (left end of the whisker). 15 is the median (the line in the box).</li>
+<li><span class="steplabel">Use the 25% rule.</span>The minimum to Q1 holds about 25% of the data. Q1 to the median holds another 25%.</li>
+<li><span class="steplabel">Add.</span><span class="eq">25% + 25% = 50%</span>(This is also just the definition of the median: half the data is below it.)</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>About 50%</div>
+</div>
+
+<div class="pager">
+<a href="lesson-08-rate-of-change-slope-proportions.html">&larr; Previous: Rate of Change</a>
+<a href="lesson-10-area-volume-scale-factors.html">Next: Area &amp; Volume Scale Factors &rarr;</a>
+</div>
+
+</div>
+</body>
+</html>

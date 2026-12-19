@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Confidence Interval &amp; Margin of Error – SAT Math Step by Step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav"><a href="index.html">&larr; All lessons</a></div>
+<div class="lessonno">Lesson 3</div>
+<h1>Confidence Interval &amp; Margin of Error</h1>
+<p class="intro">Surveys cannot ask everybody, so they ask a small group and use that to make a good guess about everyone. This lesson shows you how to read that guess and the "give or take" that comes with it.</p>
+
+<div class="card idea">
+<h2>The big idea</h2>
+<p>Imagine you want to know what percent of students in a city like pizza. You cannot ask all of them. So you ask a random group (the <strong>sample</strong>) and find that 60% like pizza.</p>
+<p>But a different random group might say 58% or 63%. So we do not say "exactly 60%". We say "about 60%, give or take 3%". That "give or take" is the <strong>margin of error</strong>.</p>
+</div>
+
+<div class="card keybox">
+<h2>Tools you need to remember</h2>
+<h3>1. Where the range comes from</h3>
+<span class="eq">Lowest plausible value = estimate &minus; margin of error</span>
+<span class="eq">Highest plausible value = estimate + margin of error</span>
+<p>The range between them is called the <strong>confidence interval</strong>. Every value inside it is <strong>plausible</strong> (possible and believable) for the whole population.</p>
+<h3>2. Going backwards</h3>
+<p>If someone gives you the low and high ends, then:</p>
+<span class="eq">Estimate = (low + high) &divide; 2 &nbsp;&nbsp; (the middle)</span>
+<span class="eq">Margin of error = (high &minus; low) &divide; 2 &nbsp;&nbsp; (half the width)</span>
+<h3>3. What affects the margin of error?</h3>
+<p><strong>Bigger sample &rarr; smaller margin of error</strong> (more people asked = more accurate).<br>
+<strong>More spread-out data (bigger standard deviation) &rarr; bigger margin of error.</strong></p>
+<h3>4. Words the SAT likes and dislikes</h3>
+<p>Good words: "plausible", "possible", "likely".<br>
+Bad words (usually wrong): "exactly", "certain", "definitely", "proves".</p>
+<h3>5. Who does the conclusion talk about?</h3>
+<p>A conclusion must be about the <strong>whole population</strong> (all adults who own tablets), not just the people in the sample.</p>
+</div>
+
+<!-- Q1 -->
+<div class="card question">
+<div class="qnum">Question 1</div>
+<p class="ask">To estimate the proportion of a population that has a certain characteristic, a random sample was selected from the population. Based on the sample, it is estimated that the proportion of the population that has the characteristic is 0.57, with an associated margin of error of 0.09. Which of the following is the most appropriate conclusion about the proportion of the population that has the characteristic?</p>
+<ul class="choices">
+<li>A) It is plausible that the proportion is less than 0.48.</li>
+<li>B) It is plausible that the proportion is between 0.48 and 0.66.</li>
+<li>C) The proportion is exactly 0.57.</li>
+<li>D) It is plausible that the proportion is greater than 0.66.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the estimate and the margin.</span>Estimate = 0.57. Margin of error = 0.09.</li>
+<li><span class="steplabel">Find the low end.</span><span class="eq">0.57 &minus; 0.09 = 0.48</span></li>
+<li><span class="steplabel">Find the high end.</span><span class="eq">0.57 + 0.09 = 0.66</span></li>
+<li><span class="steplabel">Write the plausible range.</span>Plausible values are from 0.48 to 0.66.</li>
+<li><span class="steplabel">Match the choices.</span>B says "between 0.48 and 0.66". That matches exactly.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>B</div>
+<div class="trap"><strong>Why the others are wrong:</strong> A and D talk about values outside the range (below 0.48 or above 0.66). C says "exactly 0.57", but a sample can never tell you an exact value.</div>
+</div>
+
+<!-- Q2 -->
+<div class="card question">
+<div class="qnum">Question 2</div>
+<p class="ask">To estimate the mean Digital SAT Math score in Toronto, Canada, a random sample of Digital SAT test takers from Toronto was selected. Based on the sample, it is estimated that the mean Digital SAT Math score was 550, with an associated margin of error of 40 points. Which of the following is the most appropriate conclusion about the mean Digital SAT Math score of all Digital SAT test takers from Toronto?</p>
+<ul class="choices">
+<li>A) The mean is exactly 550.</li>
+<li>B) It is certain the mean is between 510 and 590.</li>
+<li>C) Since the sample did not include all test takers from Canada, no conclusion can be made.</li>
+<li>D) It is plausible that the mean is between 510 and 590.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the range.</span><span class="eq">550 &minus; 40 = 510</span><span class="eq">550 + 40 = 590</span>The range is 510 to 590.</li>
+<li><span class="steplabel">Check each choice for danger words.</span>A says "exactly". That is too strong. B says "certain". Also too strong. C says no conclusion can be made, but the question was only about Toronto test takers, and the sample came from Toronto, so a conclusion can be made.</li>
+<li><span class="steplabel">Pick the sensible one.</span>D says "plausible", which is the correct careful word, and the numbers match.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>D</div>
+</div>
+
+<!-- Q3 -->
+<div class="card question">
+<div class="qnum">Question 3</div>
+<p class="ask">A sample consisting of 940 adults who own tablets was selected at random for a study. Based on the sample, it is estimated that 23% of all adults who own tablets use their tablets to play video games, with an associated margin of error of 4.78%. Which of the following is the most plausible conclusion about all adults who own tablets?</p>
+<ul class="choices">
+<li>A) Between 18.22% and 27.78% of all adults who own tablets use their tablets to play video games.</li>
+<li>B) Since the sample did not include all the people who play video games, no conclusion can be made.</li>
+<li>C) Less than 18.22% of all adults who own tables use their tablets to play video games.</li>
+<li>D) Between 18.22% and 27.78% of all adults in the sample use their tablets to play video games.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the range.</span><span class="eq">23% &minus; 4.78% = 18.22%</span><span class="eq">23% + 4.78% = 27.78%</span></li>
+<li><span class="steplabel">Check who the conclusion is about.</span>The question asks about <strong>all adults who own tablets</strong> (the population), not just the 940 in the sample.</li>
+<li><span class="steplabel">Compare choices A and D.</span>Both have the right numbers. A talks about "all adults who own tablets" (the population, correct). D talks about "all adults in the sample" (only the 940 people, wrong group).</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>A</div>
+</div>
+
+<!-- Q4 -->
+<div class="card question">
+<div class="qnum">Question 4</div>
+<p class="ask">A random sample of 10,000 PC gamers was selected and surveyed about their Steam library size. Based on the survey, it is estimated that the mean Steam library size is 472 GB with an associated margin of error of 33 GB. Based on these results, which of the following is a plausible value for the mean Steam library size, in GB, in the population of all PC gamers?</p>
+<ul class="choices">
+<li>A) 436</li>
+<li>B) 438</li>
+<li>C) 440</li>
+<li>D) 507</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the range.</span><span class="eq">472 &minus; 33 = 439</span><span class="eq">472 + 33 = 505</span>Plausible means between 439 and 505.</li>
+<li><span class="steplabel">Test each choice.</span>A) 436 is below 439. No.<br>B) 438 is below 439. No (very close, but just outside).<br>C) 440 is between 439 and 505. Yes.<br>D) 507 is above 505. No.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C (440)</div>
+<div class="trap"><strong>Watch out:</strong> the SAT likes to put wrong answers just one or two numbers outside the range. Always do the subtraction and addition carefully.</div>
+</div>
+
+<!-- Q5 -->
+<div class="card question">
+<div class="qnum">Question 5</div>
+<p class="ask">From a population of 500,000 people in a city, 10,000 were chosen at random and surveyed about a proposed bill that would decrease the frequency of trash pickup. Based on the survey, it is estimated that 16% of people in the city support the bill, with an associated margin of error of 5%. Based on these results, which of the following is a plausible value for the total number of people in the city who support the proposed bill?</p>
+<ul class="choices">
+<li>A) 40,000</li>
+<li>B) 50,000</li>
+<li>C) 100,000</li>
+<li>D) 110,000</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find the percent range.</span><span class="eq">16% &minus; 5% = 11%</span><span class="eq">16% + 5% = 21%</span></li>
+<li><span class="steplabel">Turn the percents into numbers of people.</span>The whole city has 500,000 people.<span class="eq">11% of 500,000 = 0.11 &times; 500,000 = 55,000</span><span class="eq">21% of 500,000 = 0.21 &times; 500,000 = 105,000</span></li>
+<li><span class="steplabel">Write the plausible range.</span>Between 55,000 and 105,000 people.</li>
+<li><span class="steplabel">Test each choice.</span>A) 40,000 is too low.<br>B) 50,000 is too low.<br>C) 100,000 is inside the range. Yes.<br>D) 110,000 is too high.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C (100,000)</div>
+<div class="trap"><strong>Common mistake:</strong> using 10,000 (the sample size) instead of 500,000. The question asks about the whole city, so use the population of 500,000.</div>
+</div>
+
+<!-- Q6 -->
+<div class="card question">
+<div class="qnum">Question 6</div>
+<p class="ask">Researchers found that the mean Digital SAT Reading &amp; Writing score was plausibly between 490 and 560. What was the sample mean score? What was the associated margin of error?</p>
+<ol class="steps">
+<li><span class="steplabel">Remember where the range comes from.</span>The range is made by going down and up from the sample mean by the margin of error. So the sample mean sits in the <strong>exact middle</strong>.</li>
+<li><span class="steplabel">Find the middle.</span><span class="eq">(490 + 560) &divide; 2 = 1050 &divide; 2 = 525</span></li>
+<li><span class="steplabel">Find the margin of error.</span>It is the distance from the middle to either end, which is half the total width.<span class="eq">(560 &minus; 490) &divide; 2 = 70 &divide; 2 = 35</span></li>
+<li><span class="steplabel">Check.</span>525 &minus; 35 = 490 and 525 + 35 = 560. Matches the problem.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>Sample mean = 525 &nbsp;|&nbsp; Margin of error = 35</div>
+</div>
+
+<!-- Q7 -->
+<div class="card question">
+<div class="qnum">Question 7</div>
+<p class="ask">Researchers found that the proportion of students who preferred the Digital SAT to the Paper &amp; Pencil SAT was plausibly between 70% and 76%. What was the sample proportion? What was the associated margin of error?</p>
+<ol class="steps">
+<li><span class="steplabel">Find the middle for the sample proportion.</span><span class="eq">(70 + 76) &divide; 2 = 146 &divide; 2 = 73</span></li>
+<li><span class="steplabel">Find half the width for the margin of error.</span><span class="eq">(76 &minus; 70) &divide; 2 = 6 &divide; 2 = 3</span></li>
+<li><span class="steplabel">Check.</span>73% &minus; 3% = 70% and 73% + 3% = 76%. Correct.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>Sample proportion = 73% &nbsp;|&nbsp; Margin of error = 3%</div>
+</div>
+
+<!-- Q8 -->
+<div class="card question">
+<div class="qnum">Question 8</div>
+<p class="ask">Two different Digital SAT test centers estimated the percentage of all test takers who took the Digital SAT on an iPad. They each selected a random sample of test takers at their center and recorded whether the test takers were using an iPad to complete the exam. The results from each sample are shown in the table below.</p>
+<table>
+<tr><th>Sample</th><th>Percentage of test takers using an iPad</th><th>Margin of error</th></tr>
+<tr><td>A</td><td>55%</td><td>1%</td></tr>
+<tr><td>B</td><td>43%</td><td>4%</td></tr>
+</table>
+<p class="ask">If the associated margin of error was calculated the same way for both samples, which of the following is the most likely reason that the result for Sample B has a larger margin of error?</p>
+<ul class="choices">
+<li>A) Sample A included more test takers than Sample B.</li>
+<li>B) Sample B included more test takers than Sample A.</li>
+<li>C) Sample A has a greater percentage of test takers using an iPad than Sample B.</li>
+<li>D) Sample B was selected after Sample A.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Remember the rule.</span>Bigger sample &rarr; smaller margin of error. Smaller sample &rarr; bigger margin of error.</li>
+<li><span class="steplabel">Look at which margin is bigger.</span>Sample B (4%) has a bigger margin than Sample A (1%).</li>
+<li><span class="steplabel">Turn that into a statement about size.</span>B has the bigger margin, so B must have the smaller sample. In other words, A had more people.</li>
+<li><span class="steplabel">Match the choices.</span>A says "Sample A included more test takers than Sample B". That matches.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>A</div>
+<div class="trap"><strong>Why the others are wrong:</strong> B says the opposite of the rule. C talks about the percent itself, which has no effect on the margin when it is calculated the same way. D, the order they were picked, has nothing to do with accuracy.</div>
+</div>
+
+<!-- Q9 -->
+<div class="card question">
+<div class="qnum">Question 9</div>
+<p class="ask">The table shows the estimated mean lifespan, in years, and the associated margin of error for each of two samples of oak trees selected at random. Which of the following best explains why the margin of error for Sample A is greater than the margin of error for Sample B?</p>
+<table>
+<tr><th>Sample</th><th>Mean lifespan (years)</th><th>Margin of error (years)</th></tr>
+<tr><td>A</td><td>150</td><td>15</td></tr>
+<tr><td>B</td><td>200</td><td>8</td></tr>
+</table>
+<ul class="choices">
+<li>A) Sample A has a smaller mean lifespan than Sample B.</li>
+<li>B) Sample B was selected after Sample A.</li>
+<li>C) The size of Sample A is less than the size of Sample B.</li>
+<li>D) The size of Sample A is greater than the size of Sample B.</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Find which margin is larger.</span>Sample A has the larger margin (15 years vs 8 years).</li>
+<li><span class="steplabel">Use the rule.</span>A larger margin of error means a smaller sample.</li>
+<li><span class="steplabel">So what do we know about Sample A?</span>Sample A is the smaller sample. Sample A's size is less than Sample B's size.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C</div>
+</div>
+
+<!-- Q10 -->
+<div class="card question">
+<div class="qnum">Question 10</div>
+<p class="ask">Two different high schools estimated the mean dSAT Math score of all test takers who took the Digital SAT on a laptop. They each selected a random sample of test takers at their high school who took the Digital SAT on a laptop and recorded their dSAT Math score. The results from each sample are shown in the table below.</p>
+<table>
+<tr><th>Sample</th><th>Mean dSAT Math score (points)</th><th>Margin of error (points)</th></tr>
+<tr><td>A</td><td>600</td><td>30</td></tr>
+<tr><td>B</td><td>630</td><td>50</td></tr>
+</table>
+<p class="ask">If the associated margin of error was calculated the same way for both samples, which of the following could be a possible reason that Sample B had a larger margin of error than Sample A?</p>
+<p>I. Sample B included fewer test takers than Sample A.<br>II. Sample A had a smaller standard deviation than Sample B.</p>
+<ul class="choices">
+<li>A) I only</li>
+<li>B) II only</li>
+<li>C) Either I or II</li>
+<li>D) Neither I nor II</li>
+</ul>
+<ol class="steps">
+<li><span class="steplabel">Test statement I.</span>"Sample B included fewer test takers." A smaller sample gives a bigger margin of error. B has the bigger margin. So statement I could be a reason. &#10003;</li>
+<li><span class="steplabel">Test statement II.</span>"Sample A had a smaller standard deviation than Sample B." Standard deviation measures how spread out the scores are. If B's scores are more spread out (a bigger standard deviation), B's margin of error is bigger. So statement II could also be a reason. &#10003;</li>
+<li><span class="steplabel">Decide.</span>Both are possible reasons. The question says "could be a possible reason", so either one is enough.</li>
+</ol>
+<div class="answer"><span class="tag">Answer</span>C (Either I or II)</div>
+</div>
+
+<div class="pager">
+<a href="lesson-02-unit-conversions.html">&larr; Previous: Unit Conversions</a>
+<a href="lesson-04-factoring.html">Next: Factoring &rarr;</a>
+</div>
+
+</div>
+</body>
+</html>

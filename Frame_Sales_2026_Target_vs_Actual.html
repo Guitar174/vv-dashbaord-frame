@@ -931,7 +931,8 @@ const OWN=['Waiting for Sales','Waiting for Warehouse','Waiting for Approval','W
 function ownerOf(code,shipped){if(shipped)return 'Completed';if(/รออนุมัติ/.test(code))return 'Waiting for Approval';if(/รอ_SALES/i.test(code))return 'Waiting for Sales';if(/รออุปกรณ์|รอสินค้า|กรอบหมด/.test(code))return 'Waiting for Stock';if(/รอจัด/.test(code))return 'Waiting for Warehouse';return 'Unclassified'}
 function soRows(){
   const lim=F.rep.length||F.group.length||F.region.length,codes=new Set(sellers().map(t=>t.code));
-  return D.so.rows.filter(r=>SOC.has(r[3])&&!isCanc(r)&&(!lim||codes.has(r[3]))).map(r=>{const own=ownerOf(r[4],r[8]),out=own!='Completed',days=out?waitDays(r[1]):null;
+  // Year and Month filter by the order's document date
+  return D.so.rows.filter(r=>SOC.has(r[3])&&!isCanc(r)&&(!lim||codes.has(r[3]))&&(!YS.length||YS.includes(+r[1].slice(0,4)))&&(!F.month.length||F.month.includes(+r[1].slice(5,7)-1))).map(r=>{const own=ownerOf(r[4],r[8]),out=own!='Completed',days=out?waitDays(r[1]):null;
     return {no:r[0],date:r[1],cust:r[2],sp:nickAll[r[3]]||r[3],st:r[4],stx:r[4]||r[6],v:r[5],rem:r[7],own,out,days,age:out?ageOf(days):-1,miss:!r[4]||r[4]=='-'}});
 }
 const soF={age:'',st:'',own:''};
@@ -939,7 +940,7 @@ window.setSoF=(k,v)=>{soF[k]=v;render()};
 window.pickAge=i=>{soF.age=soF.age===String(i)?'':String(i);render()};
 srt.soTbl={k:'days',d:-1};
 function soTab(){
-  const na=[CY!=DY&&'Year',F.month.length&&'Month',F.brand.length&&'Brand',F.shop.length&&'Shop'].filter(Boolean);
+  const na=[F.brand.length&&'Brand',F.shop.length&&'Shop'].filter(Boolean);
   document.getElementById('soNA').innerHTML=na.length?`<div class="banner info">The ${na.join(', ')} filter does not apply to sales orders.</div>`:'';
   const all=soRows(),out=all.filter(r=>r.out),val=a=>sum(a.map(r=>r.v)),A=AGE();
   const longest=out.reduce((m,r)=>r.days>(m?m.days:-1)?r:m,null);

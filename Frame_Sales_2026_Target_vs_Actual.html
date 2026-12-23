@@ -265,7 +265,7 @@ table.rt th{cursor:pointer;white-space:normal;vertical-align:bottom}tr.click:hov
     <li>Target = Target sheet, Frame Non-Thelios and Frame Thelios, matched on sales code. Thelios sales people are B0230, C0219 and C0253; all their sales count against the Thelios target. The UC1 target (21,000,000) is split at October, when the area passed from C0219 to C0253: Jan–Sep 16,140,000 to C0219, Oct–Dec 4,860,000 to C0253.</li>
     <li>B0227 (จ๋า) = Non-Thelios target only (the Thelios WDA target is not included). In the Target sheet that row shows the name สงกรณ์ (former code B0208) next to code B0227; the Export sheet shows B0227 as ธนกฤต (จ๋า).</li>
     <li><b>Adjustments:</b> per the notes in the sales-target sheet, B0226 22,968.00 and C0233 103,457.93 are subtracted from Dec 2026 actual (nothing is added to another month). They apply to the Overview, Scorecard and Target charts; Brand and Customer tabs use the raw Export. B0226's Dec 2026 actual to date (22,405) is slightly smaller than its adjustment, so it shows about −563.</li>
-    <li><b>Target to date</b> = complete months in full plus the current month prorated by days elapsed. <b>Run-rate</b> = current-month actual ÷ days elapsed × days in month.</li>
+    <li><b>Target to date</b> = complete months in full plus the current month prorated by days elapsed. <b>Run-rate</b> = current-month actual ÷ days elapsed × days in month. Manual credit notes are one-off: they are subtracted once, after this calculation.</li>
     <li><b>vs 2025</b> compares the previous year in full with the current year to the data date (or the same months when months are filtered), for the same sales people.</li>
     <li>The Brand and Shop filters change actuals only. Targets are not set by brand or shop, so achievement is shown as "n/a" while either filter is active. The Dec'26 adjustments are left out in that case.</li>
   </ul></div>
@@ -318,15 +318,17 @@ function calc(t){
   const tg=t.target;let fy=0,td=0,act=0;
   monthIdx.forEach(i=>{if(!mon(i))return;fy+=tg[i];td+=i<aM?tg[i]:i==aM?tg[i]*frac:0;act+=a26[i]});
   const cm=cmIdx();const cur=sum(cm.map(i=>a26[i])),prev=sum(cm.map(i=>a25[i]));
-  const decAct=mon(aM)?a26[aM]:0,rr=decAct*dim/aDay,proj=act-decAct+rr;
+  // run rate scales actual sales only; a manual credit note is one-off, so it is subtracted once
+  const cn=brandOn()?0:sum((byCode[t.code]||[]).filter(r=>r.adj&&r.y==CY&&r.m==aM).map(r=>r.a)),rx=(a26[aM]-cn)*(dim/aDay-1);
+  const decAct=mon(aM)?a26[aM]:0,rr=mon(aM)?a26[aM]+rx:0,proj=act-decAct+rr;
   const ref=st.basis=='fy'?fy:td;
   const ret=D.ret[t.code]||[0,0];
-  return {...t,a26,a25,a24,fy,td,act,cur,prev,rr,proj,ref,decAct,
+  return {...t,a26,a25,a24,fy,td,act,cur,prev,rr,proj,ref,decAct,rx,
     ach:brandOn()?null:pct(act,ref),achTd:brandOn()?null:pct(act,td),achFy:brandOn()?null:pct(act,fy),
     projPct:brandOn()?null:pct(proj,fy),gap:brandOn()||!fy?null:act-ref,yoy:prev>0?(cur/prev-1)*100:null,
     retPct:ret[0]>0?-ret[1]/ret[0]*100:0};
 }
-function agg(rs){const o={t:Array(12).fill(0),a:Array(12).fill(0),l:Array(12).fill(0)};rs.forEach(r=>monthIdx.forEach(i=>{o.t[i]+=r.target[i];o.a[i]+=r.a26[i];o.l[i]+=r.a25[i]}));return o}
+function agg(rs){const o={t:Array(12).fill(0),a:Array(12).fill(0),l:Array(12).fill(0),rx:sum(rs.map(r=>r.rx))};rs.forEach(r=>monthIdx.forEach(i=>{o.t[i]+=r.target[i];o.a[i]+=r.a26[i];o.l[i]+=r.a25[i]}));return o}
 const tot=rs=>{const o={fy:0,td:0,act:0,cur:0,prev:0,rr:0,proj:0,decAct:0,ref:0};rs.forEach(r=>{for(const k in o)o[k]+=r[k]});o.ach=brandOn()?null:pct(o.act,o.ref);o.achTd=brandOn()?null:pct(o.act,o.td);o.achFy=brandOn()?null:pct(o.act,o.fy);o.projPct=brandOn()?null:pct(o.proj,o.fy);o.yoy=o.prev>0?(o.cur/o.prev-1)*100:null;return o};
 
 // ---------- tooltips
@@ -555,7 +557,7 @@ const fN=v=>Math.round(v).toLocaleString('en-US');
 const rst={repSort:null,repDir:1};
 let rExport={rep:[],shop:[],so:[]};
 function refChart(ag){
-  const W=700,H=300,L=64,R=10,Tp=10,Bt=40,rrE=ag.a[aM]*dim/aDay-ag.a[aM];
+  const W=700,H=300,L=64,R=10,Tp=10,Bt=40,rrE=ag.rx;
   const rr=monthIdx.map(i=>i<aM?ag.a[i]:i==aM?ag.a[i]+rrE:null);
   const mx0=Math.max(...ag.t,...ag.l,...ag.a.map((v,i)=>i<=aM?v:0),...rr.filter(v=>v!=null),1);
   const step=(()=>{const r=mx0/5,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p})(),mx=Math.ceil(mx0/step)*step;
@@ -626,7 +628,7 @@ function render(){
   document.querySelectorAll('#mLegend span')[1].style.display=st.cum?'none':'';
   document.getElementById('cumTog').style.display=pv?'none':'';
   document.getElementById('cumTog').innerHTML=[[false,'Monthly'],[true,'Cumulative']].map(([v,l])=>`<button class="${st.cum==v?'on':''}" onclick="st.cum=${v};render()">${l}</button>`).join('');
-  document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn()&&sum(ag.t)>0,ag.a[aM]*dim/aDay-ag.a[aM]);
+  document.getElementById('cMonth').innerHTML=pv?personChart(rs):monthChart(ag.t,ag.a,ag.l,st.cum,!brandOn()&&sum(ag.t)>0,ag.rx);
   refTab(rs);soTab();
   // brand tab
   const bd=brandData(rs);
@@ -673,7 +675,7 @@ function personTab(rs){
   if(!r){['pRecT','pRecH','pRec','pGrid','pGridLg','pCards','pTitle','pChart','pLegend','pMonths','pShopT','pShopH','pShops'].forEach(i=>el(i).innerHTML='');el('pChart').innerHTML='<div class="note">ไม่มีเซลล์ตามตัวกรอง</div>';return}
   const ms=monthIdx.filter(mon),hasT=!brandOn()&&sum(r.target)>0,done=i=>i<=aM;
   const has2=D.act.some(x=>x[0]==PPY),v2=v=>has2?fmtN(v):'N/A';
-  const rrx=p=>p.a26[aM]*dim/aDay-p.a26[aM];
+  const rrx=p=>p.rx;
   el('pGrid').innerHTML=rs.map(p=>{const h=!brandOn()&&sum(p.target)>0,g=sum(ms.map(i=>p.target[i]));
     return `<div class="pcell"><div class="phead" onclick="goP('${p.code}')"><b>${esc(p.nick)}</b> <small>${p.code} · ${area(p.code)}</small><span>${thbM(p.act)}${h&&g>0?' / '+thbM(g)+' · <span class="badge '+cls(p.act/g*100)+'">'+fp(p.act/g*100)+'</span>':''}</span></div>${monthChart(p.target,p.a26,p.a25,false,h,rrx(p),p.a24)}</div>`}).join('');
   const tg=sum(ms.map(i=>r.target[i])),act=r.act,pa=(a,b)=>b>0?a/b*100:null;
@@ -688,7 +690,7 @@ function personTab(rs){
     card('% ถึงปัจจุบัน',p1(hasT?r.ach:null),hasT?'เทียบเป้าถึง '+aDay+' '+MON[aM]:'ไม่มีเป้า');
   el('pGridLg').innerHTML=[['#EF4444','Target '+CY,!brandOn()&&!past],['#BFEAF2','Run Rate '+CY+' (proj.)',!past],['#0891B2','Actual '+CY,true],['#94A3B8','Actual '+PY,hasPrev],['#F59E0B','Actual '+PPY,has2]].filter(x=>x[2]).map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('');
   el('pTitle').textContent=`${r.nick} (${r.code} · ${area(r.code)}) — รายเดือน`;
-  el('pChart').innerHTML=monthChart(r.target,r.a26,r.a25,false,hasT,r.a26[aM]*dim/aDay-r.a26[aM],r.a24);
+  el('pChart').innerHTML=monthChart(r.target,r.a26,r.a25,false,hasT,r.rx,r.a24);
   el('pLegend').innerHTML=[['#EF4444','Target '+CY,hasT],['#BFEAF2','Run Rate '+CY+' (proj.)',!past],['#0891B2','Actual '+CY,true],['#94A3B8','Actual '+PY,hasPrev],['#F59E0B','Actual '+PPY,has2]].filter(x=>x[2]).map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('');
   el('pMonths').innerHTML=`<thead><tr><th class="l">เดือน</th><th>${yl(PPY)}</th><th>${yl(PY)}</th><th>${yl(CY)}</th><th>Target ${CY} (฿)</th><th>% ของเป้า</th><th>Gap (฿)</th></tr></thead><tbody>${ms.map(i=>{const T=r.target[i],A=r.a26[i],ok=hasT&&T>0&&done(i),p=ok?A/T*100:null;
       return `<tr><td class="l">${MON[i]}${i==aM&&!past?' (ถึงวันที่ '+aDay+')':''}</td><td class="tnum">${v2(r.a24[i])}</td><td class="tnum">${hasPrev?fmtN(r.a25[i]):'N/A'}</td><td class="tnum">${done(i)?fmtN(A):'–'}</td><td class="tnum">${hasT?fmtN(T):'N/A'}</td><td class="tnum">${p==null?'–':`<span class="badge ${cls(p)}">${fp(p)}</span>`}</td><td class="tnum">${ok?(A>=T?'+':'')+fmtN(A-T):'–'}</td></tr>`}).join('')}</tbody>
@@ -885,7 +887,7 @@ function repTable(rs){
   const cols=[{k:'rank',h:'Rank',t:'By projected achievement'},{k:'n',h:'เซลล์',l:1},{k:'rg',h:'เขต',l:1},
     {k:'a25',h:yl(PY),f:r=>n0(r.a25),t:'Year before, selected months'},{k:'a26',h:yl(CY),f:r=>n0(r.a26)},{k:'tg',h:'Target '+CY,f:r=>bo?'N/A':n0(r.tg)},
     {k:'ach',h:'Achieved %',t:'YTD actual ÷ full target of selected months',f:r=>badge(r.ach)},{k:'yoy',h:'YoY %',t:'Previous year in full vs current year to date',f:r=>sp(r.yoy),sty:r=>'color:'+clr(r.yoy)},
-    {k:'rr',h:'Run Rate',t:'Complete months actual + current month ÷ days elapsed × days in month',f:r=>n0(r.rr)},{k:'pj',h:'Projected %',f:r=>badge(r.pj)},
+    {k:'rr',h:'Run Rate',t:'Complete months actual + current month ÷ days elapsed × days in month (manual credit notes subtracted once)',f:r=>n0(r.rr)},{k:'pj',h:'Projected %',f:r=>badge(r.pj)},
     {k:'gap',h:'Gap',t:'Target − run rate. Negative means above target',f:r=>n0(r.gap),sty:r=>'color:'+(r.gap==null?'#64748B':r.gap>0?'#B91C1C':'#047857')},
     {k:'sh',h:'Gap Share',t:'This person’s projected gap ÷ sum of all positive projected gaps',f:r=>p1(r.sh)},
     {k:'req',h:'Per Day',t:'(Target − actual) ÷ calendar days left in the current month',f:r=>n0(r.req)}];
@@ -1007,7 +1009,6 @@ function actions(rs){
   if(zero.length)add('Low','ข้อมูลไม่ครบ',`${zero.length} ออเดอร์ค้างมีมูลค่าเป็นศูนย์`,null,'เจ้าของออเดอร์','เพิ่มรายการสินค้า หรือยกเลิก',asS,ord(zero));
   const dec=rs.filter(r=>r.a26[aM]<0);
   if(dec.length&&!brandOn())add('Low','ตรวจข้อมูล',`${dec.map(r=>r.nick).join(', ')}: ยอด ${MON[aM]} ติดลบหลังปรับยอด`,null,'ผู้ดูแลข้อมูล','ยืนยันเดือนที่ต้องปรับยอด',asS,tbl(['Sales person',MON[aM]+' actual after adjustment (฿)'],dec.map(r=>[r.nick,n0(r.a26[aM])])));
-  if(!past)add('Low','ตรวจข้อมูล',`Run Rate คูณยอดปรับของ ${MON[aM]} ด้วย ${dim}/${aDay}`,null,'ผู้ดูแลข้อมูล','ตัดสินใจว่าควรปรับยอดหลังคำนวณ Run Rate แทนหรือไม่',asS,tbl(['Code','Adjustment (฿)','Effect inside projection (฿)'],D.adj.map(a=>[a.code,n0(-a.amt),n0(-a.amt*dim/aDay)])));
   if(!past)add('Low','ตรวจข้อมูล','แถวเป้าของรหัส B0227 เป็นชื่ออื่น (สงกรณ์ เดิมคือ B0208)',null,'ผู้ดูแลไฟล์เป้า','ยืนยันว่าแถวนี้เป็นของจ๋า',asS,tbl(['Code','Used as'],[['B0227','จ๋า (name in the Export sheet)']]));
   const ut=D.act.filter(r=>r[0]==CY&&['B0253'].includes(r[1])),u=sum(ut.map(r=>r[5]));
   if(u>0&&!past)add('Low','ตรวจข้อมูล','รหัส B0253 มียอดขายแต่ไม่มีเป้ากรอบ',u,'ผู้ดูแลไฟล์เป้า','ยืนยันว่าต้องตั้งเป้าหรือไม่',asS,tbl(['Code',AL+' (฿)'],['B0253'].map(c=>[c+' '+nickAll[c],n0(sum(ut.filter(r=>r[1]==c).map(r=>r[5])))])));

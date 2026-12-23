@@ -366,7 +366,7 @@ document.addEventListener('click',()=>msels.forEach(m=>m.close()));
 let YS=Array.isArray(SAVED.ys)?SAVED.ys:[];
 function setYears(ys){YS=[...ys].sort();const y=YS.length?YS[YS.length-1]:DY;
   try{sessionStorage.setItem('fs',JSON.stringify({y,ys:YS,F,basis:st.basis,tab:document.querySelector('.tab-btn.active').dataset.tab}))}catch(e){}
-  if(y!=CY)location.reload()}
+  if(y!=CY)location.reload();else render()}
 function makeYear(){
   const root=document.getElementById('ms-year'),years=[...new Set(D.act.map(r=>r[0]))].sort();let open=false;
   const btn=()=>`<span class="lbl">${YS.length==0?'ทุกปี':YS.length==1?YS[0]:'เลือก '+YS.length+' รายการ'}</span>${YS.length?`<span class="cnt">${YS.length}</span>`:'<span>▾</span>'}`;

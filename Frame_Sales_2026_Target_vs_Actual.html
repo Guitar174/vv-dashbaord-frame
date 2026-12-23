@@ -128,6 +128,12 @@ table.rt th{cursor:pointer;white-space:normal;vertical-align:bottom}tr.click:hov
 .pcell{border:1px solid var(--border);border-radius:8px;padding:10px}.phead{display:flex;gap:6px;align-items:baseline;cursor:pointer;flex-wrap:wrap}.phead small{color:#94A3B8}.phead>span{margin-left:auto;font-size:12px}
 #pRec th,#pRec td{white-space:nowrap}
 #tblRep th{white-space:nowrap;vertical-align:bottom;padding-left:8px;padding-right:8px}#tblRep td{white-space:nowrap;padding-left:8px;padding-right:8px}
+/* wide drop-downs: fixed so the narrow sidebar does not clip them */
+.msel-panel{position:fixed;right:auto;width:min(380px,calc(100vw - 16px));min-width:0;max-height:min(560px,calc(100vh - 16px))}
+.msel-list label{font-size:13.5px;padding:8px 10px;line-height:1.35}
+.msel-list label .sb{white-space:nowrap;flex:none;padding-left:10px;font-size:11.5px}
+.msel-list input{flex:none}
+.msel-search,.msel-actions{font-size:13px}
 </style>
 </head>
 <body>
@@ -1057,6 +1063,13 @@ makeMsel('ms-brand','brand','brand',()=>[...allBrands].sort((a,b)=>a.localeCompa
 makeMsel('ms-shop','shop','shop name',()=>shopOpts);
 makeYear();
 cats();render();if(SAVED.tab)document.querySelector(`.tab-btn[data-tab="${SAVED.tab}"]`)?.click();
+</script>
+<script>
+// place the open drop-down beside its button, kept inside the window
+(()=>{const place=()=>{const p=document.querySelector('.msel-panel.open');if(!p)return;const b=p.parentNode.querySelector('.msel-btn').getBoundingClientRect();
+  p.style.left=Math.max(8,Math.min(b.left,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(8,Math.min(b.bottom+6,innerHeight-p.offsetHeight-8))+'px'};
+document.addEventListener('click',()=>setTimeout(place),true);document.addEventListener('input',()=>setTimeout(place),true);
+addEventListener('resize',place);addEventListener('scroll',place,true)})();
 </script>
 </body>
 </html>
